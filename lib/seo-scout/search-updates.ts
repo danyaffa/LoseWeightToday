@@ -13,7 +13,8 @@ export async function fetchOfficialSearchUpdates(): Promise<{
       timeoutMs: 7000,
     });
 
-    if (statusRes.status === 200) {
+    if (statusRes.status !== 200) throw new Error(`GOOGLE_STATUS_HTTP_${statusRes.status}`);
+    {
       const incidents = JSON.parse(statusRes.body) as Array<{
         id: string;
         external_desc?: string;

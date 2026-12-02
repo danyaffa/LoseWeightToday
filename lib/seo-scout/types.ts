@@ -102,7 +102,7 @@ export interface RunRecord {
   isWeeklyDigest: boolean;
   startedAt: string;
   finishedAt?: string;
-  status: 'running' | 'completed' | 'failed' | 'disabled';
+  status: 'running' | 'completed' | 'partial' | 'failed' | 'disabled';
   sourceStatus: Record<string, string>;
   findingsCount: number;
   criticalCount: number;

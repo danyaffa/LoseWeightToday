@@ -1,16 +1,23 @@
 import nodemailer from 'nodemailer';
 import { ProviderSnapshot, RunRecord, SeoFinding, SeoScoutConfig } from './types';
 
+function escapeHtml(value: unknown): string {
+  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function describeSource(s: ProviderSnapshot): string {
+  return [s.status, s.errorCode, s.dateRange, 'retrieved ' + s.retrievedAt, JSON.stringify(s.summary)].filter(Boolean).join(' | ');
+}
+
 export function buildOwnerReportEmail(params: {
   run: RunRecord;
   snapshots: ProviderSnapshot[];
   findings: SeoFinding[];
 }): { subject: string; text: string; html: string } {
   const modeLabel = params.run.isWeeklyDigest ? 'Weekly Digest' : 'Daily Brief';
-  const subject = `[Lose Weight Today SEO Scout] ${modeLabel} (${params.run.localDate}) — ${params.findings.length} findings (${params.run.criticalCount} critical)`;
+  const subject = `[Lose Weight Today SEO Scout] ${modeLabel} (${params.run.localDate}) — ${params.run.status.toUpperCase()} — ${params.findings.length} findings (${params.run.criticalCount} critical)`;
 
   const sourceLines = params.snapshots.map(
-    (s) => `- ${s.provider.toUpperCase()}: ${s.status}${s.errorCode ? ` (${s.errorCode})` : ''}`
+    (s) => `- ${s.provider.toUpperCase()}: ${describeSource(s)}`
   );
 
   const findingLines =
@@ -19,10 +26,10 @@ export function buildOwnerReportEmail(params: {
       : params.findings.slice(0, 20).map(
           (f, idx) =>
             `${idx + 1}. [${f.severity.toUpperCase()}] ${f.title}\n` +
-            `   Target: ${f.pageOrQuery}\n` +
-            `   Evidence: ${f.evidence}\n` +
-            `   Hypothesis: ${f.hypothesis}\n` +
-            `   Action: ${f.recommendedAction}` +
+            `   Target: ${escapeHtml(f.pageOrQuery)}\n` +
+            `   Evidence: ${escapeHtml(f.evidence)}\n` +
+            `   Hypothesis: ${escapeHtml(f.hypothesis)}\n` +
+            `   Action: ${escapeHtml(f.recommendedAction)}` +
             (f.complianceNote ? `\n   Compliance: ${f.complianceNote}` : '')
         );
 
@@ -33,6 +40,7 @@ export function buildOwnerReportEmail(params: {
     '',
     'DATA SOURCE COVERAGE & FRESHNESS:',
     ...sourceLines,
+    `Storage: ${params.run.sourceStatus.storage || 'unknown'}`,
     '',
     'PRIORITIZED FINDINGS & EVIDENCE:',
     ...findingLines,
@@ -47,11 +55,11 @@ export function buildOwnerReportEmail(params: {
           .slice(0, 20)
           .map(
             (f) =>
-              `<li style="margin-bottom:14px;"><strong>[${f.severity.toUpperCase()}] ${f.title}</strong><br/>` +
-              `<code>${f.pageOrQuery}</code><br/>` +
-              `<em>Evidence:</em> ${f.evidence}<br/>` +
-              `<em>Hypothesis:</em> ${f.hypothesis}<br/>` +
-              `<em>Recommended Action:</em> ${f.recommendedAction}</li>`
+              `<li style="margin-bottom:14px;"><strong>[${f.severity.toUpperCase()}] ${escapeHtml(f.title)}</strong><br/>` +
+              `<code>${escapeHtml(f.pageOrQuery)}</code><br/>` +
+              `<em>Evidence:</em> ${escapeHtml(f.evidence)}<br/>` +
+              `<em>Hypothesis:</em> ${escapeHtml(f.hypothesis)}<br/>` +
+              `<em>Recommended Action:</em> ${escapeHtml(f.recommendedAction)}</li>`
           )
           .join('')}</ol>`;
 
@@ -65,11 +73,10 @@ export function buildOwnerReportEmail(params: {
       <ul>${params.snapshots
         .map(
           (s) =>
-            `<li><strong>${s.provider.toUpperCase()}</strong>: ${s.status}${
-              s.errorCode ? ` (<code>${s.errorCode}</code>)` : ''
-            }</li>`
+            `<li><strong>${s.provider.toUpperCase()}</strong>: ${escapeHtml(describeSource(s))}</li>`
         )
         .join('')}</ul>
+      <p><strong>Run status: ${escapeHtml(params.run.status)}</strong> | Storage: ${escapeHtml(params.run.sourceStatus.storage || 'unknown')}</p>
       <h3>Prioritized Findings</h3>
       ${htmlFindings}
       <hr style="border:none;border-top:1px solid #e2e8f0;margin:20px 0;"/>

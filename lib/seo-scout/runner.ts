@@ -88,7 +88,7 @@ export async function executeSeoScoutRun(): Promise<RunRecord> {
     });
 
     const criticalCount = findings.filter((f) => f.severity === 'critical').length;
-    const sourceStatus = Object.fromEntries(snapshots.map((s) => [s.provider, s.status]));
+    const sourceStatus: RunRecord['sourceStatus'] = Object.fromEntries(snapshots.map((s) => [s.provider, s.status]));
     sourceStatus.storage = config.firebaseProjectId && config.firebaseCredentialsJson ? 'configured' : 'skipped: no durable storage or distributed lease';
     sourceStatus.gscPrevious = gscPrevious.status;
 

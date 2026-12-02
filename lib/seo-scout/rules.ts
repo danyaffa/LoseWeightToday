@@ -59,7 +59,7 @@ export function evaluateSearchConsoleRules(
   const findings: SeoFinding[] = [];
   const prevByQuery = new Map<string, SearchMetricRow>();
   for (const r of previousRows) {
-    if (r.query) prevByQuery.set(`${r.query}::${r.page || ''}`, r);
+    if (r.query) prevByQuery.set(JSON.stringify([r.query, r.page, r.country, r.device]), r);
   }
 
   const pagesPerQuery = new Map<string, Set<string>>();
@@ -125,7 +125,7 @@ export function evaluateSearchConsoleRules(
       });
     }
 
-    const prev = prevByQuery.get(`${row.query}::${row.page || ''}`);
+    const prev = prevByQuery.get(JSON.stringify([row.query, row.page, row.country, row.device]));
     if (prev && prev.impressions >= 50) {
       const posDelta = row.position - prev.position;
       if (posDelta >= 3) {

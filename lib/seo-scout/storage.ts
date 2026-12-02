@@ -27,6 +27,8 @@ export class SeoScoutStorage {
     return Boolean(this.config.firebaseProjectId && this.config.firebaseCredentialsJson);
   }
 
+  private leaseVersions = new Map<string, string>();
+
   private async getToken(): Promise<string> {
     return getGoogleAccessToken(this.config.firebaseCredentialsJson!, [
       'https://www.googleapis.com/auth/datastore',
@@ -44,10 +46,15 @@ export class SeoScoutStorage {
       timeoutMs: 6000,
     });
 
+    let version: string | undefined;
+    if (existing.status !== 200 && existing.status !== 404) throw new Error('FIRESTORE_LEASE_READ_' + existing.status);
     if (existing.status === 200) {
       const parsed = JSON.parse(existing.body) as {
+        updateTime?: string;
         fields?: { status?: { stringValue?: string }; expiresAtMs?: { doubleValue?: number } };
       };
+      version = parsed.updateTime;
+      if (!version) throw new Error('FIRESTORE_LEASE_VERSION_MISSING');
       const status = parsed.fields?.status?.stringValue;
       const expiresAtMs = parsed.fields?.expiresAtMs?.doubleValue || 0;
 
@@ -55,8 +62,9 @@ export class SeoScoutStorage {
       if (status === 'running' && expiresAtMs > Date.now()) return false;
     }
 
-    const writeRes = await safeFetchText(docUrl, {
-      method: 'POST',
+    const precondition = version ? 'currentDocument.updateTime=' + encodeURIComponent(version) : 'currentDocument.exists=false';
+    const writeRes = await safeFetchText(docUrl + '?' + precondition, {
+      method: 'PATCH',
       headers: {
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
@@ -72,7 +80,12 @@ export class SeoScoutStorage {
       timeoutMs: 6000,
     });
 
-    return writeRes.status === 200 || writeRes.status === 201;
+    if (writeRes.status === 409 || writeRes.status === 412) return false;
+    if (writeRes.status !== 200 && writeRes.status !== 201) throw new Error('FIRESTORE_LEASE_WRITE_' + writeRes.status);
+    const updateTime = (JSON.parse(writeRes.body) as { updateTime?: string }).updateTime;
+    if (!updateTime) throw new Error('FIRESTORE_LEASE_VERSION_MISSING');
+    this.leaseVersions.set(runId, updateTime);
+    return true;
   }
 
   async finalizeLease(localDate: string, runId: string, status: 'completed' | 'failed'): Promise<void> {
@@ -80,8 +93,10 @@ export class SeoScoutStorage {
     const token = await this.getToken();
     const docUrl = `${firestoreBaseUrl(this.config.firebaseProjectId!)}/seo_scout_leases/${localDate}`;
 
-    await safeFetchText(docUrl, {
-      method: 'POST',
+    const version = this.leaseVersions.get(runId);
+    if (!version) throw new Error('FIRESTORE_LEASE_NOT_OWNED');
+    const res = await safeFetchText(docUrl + '?currentDocument.updateTime=' + encodeURIComponent(version), {
+      method: 'PATCH',
       headers: {
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
@@ -96,6 +111,8 @@ export class SeoScoutStorage {
       }),
       timeoutMs: 6000,
     });
+    if (res.status !== 200) throw new Error('FIRESTORE_LEASE_FINALIZE_' + res.status);
+    this.leaseVersions.delete(runId);
   }
 
   async persistRunArtifacts(params: {
@@ -107,18 +124,19 @@ export class SeoScoutStorage {
     const token = await this.getToken();
     const base = firestoreBaseUrl(this.config.firebaseProjectId!);
 
-    await safeFetchText(`${base}/seo_scout_runs/${params.run.runId}`, {
-      method: 'POST',
+    const runWrite = await safeFetchText(`${base}/seo_scout_runs/${params.run.runId}`, {
+      method: 'PATCH',
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ fields: toFirestoreFields(params.run as unknown as Record<string, unknown>) }),
       timeoutMs: 6000,
     });
 
+    if (runWrite.status !== 200) throw new Error('FIRESTORE_RUN_WRITE_' + runWrite.status);
     for (const snap of params.snapshots) {
       if (snap.status === 'ok' || snap.status === 'partial') {
         const snapId = `${params.run.localDate}_${snap.provider}`;
-        await safeFetchText(`${base}/seo_scout_snapshots/${snapId}`, {
-          method: 'POST',
+        const snapWrite = await safeFetchText(`${base}/seo_scout_snapshots/${snapId}`, {
+          method: 'PATCH',
           headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
           body: JSON.stringify({
             fields: toFirestoreFields({
@@ -128,16 +146,18 @@ export class SeoScoutStorage {
               retrievedAt: snap.retrievedAt,
               status: snap.status,
               summary: snap.summary,
+              rows: snap.rows,
             }),
           }),
           timeoutMs: 6000,
         });
+        if (snapWrite.status !== 200) throw new Error('FIRESTORE_SNAPSHOT_WRITE_' + snapWrite.status);
       }
     }
 
     for (const finding of params.findings.slice(0, 50)) {
-      await safeFetchText(`${base}/seo_scout_findings/${finding.id}`, {
-        method: 'POST',
+      const findingWrite = await safeFetchText(`${base}/seo_scout_findings/${finding.id}`, {
+        method: 'PATCH',
         headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           fields: toFirestoreFields({
@@ -147,6 +167,7 @@ export class SeoScoutStorage {
         }),
         timeoutMs: 6000,
       });
+      if (findingWrite.status !== 200) throw new Error('FIRESTORE_FINDING_WRITE_' + findingWrite.status);
     }
   }
 }

@@ -29,14 +29,18 @@ export function verifyCronSecretConstantTime(authHeader: string | null, expected
   return crypto.timingSafeEqual(a, b);
 }
 
-function isPrivateOrReservedIp(ip: string): boolean {
+export function isPrivateOrReservedIp(ip: string): boolean {
   if (net.isIPv4(ip)) {
     const parts = ip.split('.').map(Number);
     if (parts[0] === 10 || parts[0] === 127 || parts[0] === 0) return true;
     if (parts[0] === 169 && parts[1] === 254) return true;
     if (parts[0] === 172 && parts[1] >= 16 && parts[1] <= 31) return true;
     if (parts[0] === 192 && parts[1] === 168) return true;
-    if (parts[0] >= 224) return true;
+    if (parts[0] >= 224 || (parts[0] === 100 && parts[1] >= 64 && parts[1] <= 127) ||
+        (parts[0] === 198 && (parts[1] === 18 || parts[1] === 19)) ||
+        (parts[0] === 192 && parts[1] === 0) ||
+        (parts[0] === 198 && parts[1] === 51 && parts[2] === 100) ||
+        (parts[0] === 203 && parts[1] === 0 && parts[2] === 113)) return true;
     return false;
   }
   if (net.isIPv6(ip)) {
@@ -44,9 +48,12 @@ function isPrivateOrReservedIp(ip: string): boolean {
     if (lower === '::1' || lower === '::' || lower.startsWith('fc') || lower.startsWith('fd') || lower.startsWith('fe80')) {
       return true;
     }
-    if (lower.startsWith('::ffff:')) {
-      return isPrivateOrReservedIp(lower.replace('::ffff:', ''));
-    }
+    // Accept only ordinary global unicast IPv6; reject mapped/transition and
+    // special-purpose ranges rather than allowing arbitrary IPv6.
+    const first = Number.parseInt(lower.split(':')[0], 16);
+    if (!Number.isFinite(first) || first < 0x2000 || first > 0x3fff) return true;
+    if (first === 0x2002 || first === 0x3fff || first === 0x2001) return true;
+    return false;
   }
   return true;
 }
@@ -59,6 +66,7 @@ export async function validateOutboundUrl(
   if (parsed.protocol !== 'https:') {
     throw new Error(`BLOCKED_PROTOCOL:${parsed.protocol}`);
   }
+  if (parsed.username || parsed.password || parsed.port) throw new Error('BLOCKED_URL_AUTHORITY');
   const host = parsed.hostname.toLowerCase();
   const allowlist = new Set([...STATIC_ALLOWED_HOSTS, ...extraAllowedHosts.map((h) => h.toLowerCase())]);
   if (!allowlist.has(host)) {
@@ -80,7 +88,7 @@ export async function validateOutboundUrl(
 export async function safeFetchText(
   rawUrl: string,
   options: {
-    method?: 'GET' | 'POST';
+    method?: 'GET' | 'POST' | 'PATCH';
     headers?: Record<string, string>;
     body?: string;
     timeoutMs?: number;
@@ -118,7 +126,11 @@ export async function safeFetchText(
         if (!loc) {
           return { status: res.status, finalUrl: currentUrl, redirectChain, body: '', elapsedMs: Date.now() - start };
         }
-        const nextUrl = new URL(loc, validated).toString();
+        const next = new URL(loc, validated);
+        if (next.origin !== validated.origin && (options.body || Object.keys(options.headers || {}).some(k => k.toLowerCase() === 'authorization'))) {
+          throw new Error('BLOCKED_CREDENTIAL_REDIRECT');
+        }
+        const nextUrl = next.toString();
         redirectChain.push(`${res.status}->${nextUrl}`);
         currentUrl = nextUrl;
         continue;

@@ -9,7 +9,8 @@ function formatDateOffset(daysAgo: number): string {
 
 export async function fetchGoogleSearchConsoleSnapshot(
   config: SeoScoutConfig,
-  days = 28
+  days = 28,
+  offsetDays = 0
 ): Promise<ProviderSnapshot> {
   const retrievedAt = new Date().toISOString();
   if (!config.gscProperty || !config.googleCredentialsJson) {
@@ -28,8 +29,8 @@ export async function fetchGoogleSearchConsoleSnapshot(
       'https://www.googleapis.com/auth/webmasters.readonly',
     ]);
 
-    const endDate = formatDateOffset(3);
-    const startDate = formatDateOffset(3 + days);
+    const endDate = formatDateOffset(3 + offsetDays);
+    const startDate = formatDateOffset(3 + offsetDays + days - 1);
     const encodedProp = encodeURIComponent(config.gscProperty);
     const apiUrl = `https://searchconsole.googleapis.com/webmasters/v3/sites/${encodedProp}/searchAnalytics/query`;
 
@@ -43,6 +44,7 @@ export async function fetchGoogleSearchConsoleSnapshot(
         startDate,
         endDate,
         dimensions: ['query', 'page', 'country', 'device'],
+        dimensionFilterGroups: [{ filters: [{ dimension: 'country', operator: 'equals', expression: 'aus' }] }],
         rowLimit: 500,
         dataState: 'final',
       }),
@@ -79,6 +81,7 @@ export async function fetchGoogleSearchConsoleSnapshot(
       status: 'ok',
       summary: {
         rowCount: rows.length,
+        coverage: 'Australian query/page/device rows only; top 500, not property totals',
         totalClicks,
         totalImpressions,
         avgCtr: totalImpressions > 0 ? totalClicks / totalImpressions : 0,

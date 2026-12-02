@@ -58,8 +58,8 @@ export async function inspectApprovedCompetitors(
         property: allowedHosts.join(','),
         dateRange: 'point_in_time',
         retrievedAt,
-        status: 'ok',
-        summary: { inspectedCount: competitors.length },
+        status: competitors.some(c => c.status !== 200) ? 'partial' : 'ok',
+        summary: { inspectedCount: competitors.length, pages: competitors },
       },
       competitors,
     };

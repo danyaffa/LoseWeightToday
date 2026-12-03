@@ -1,0 +1,486 @@
+{
+  "version": 1,
+  "reviewed_at": "2026-11-10",
+  "notice": "Published price examples, not a quote or a subscription approval. USD unless a regional source says otherwise. Taxes, seats, usage and account-specific terms can change. Confirm at provider checkout. A connector registration does not buy a plan.",
+  "connectors": [
+    {
+      "id": "github",
+      "name": "GitHub MCP",
+      "kind": "connector",
+      "purpose": "Inspect repositories and issues; prepare branches and reviewable pull requests.",
+      "documentation": "https://github.com/github/github-mcp-server",
+      "access": "Repository access; writes need separate scoped permission.",
+      "remote": "https://api.githubcopilot.com/mcp/",
+      "local_command": null,
+      "pricing": {
+        "source": "https://github.com/pricing",
+        "label": "GitHub Free: US$0; paid account features billed separately.",
+        "plans": [
+          {
+            "id": "existing",
+            "label": "Use my existing account / installation",
+            "amount": null,
+            "unit": "existing"
+          },
+          {
+            "id": "free",
+            "label": "GitHub Free",
+            "amount": 0,
+            "unit": "month"
+          }
+        ],
+        "reviewed_at": "2026-11-10"
+      }
+    },
+    {
+      "id": "context7",
+      "name": "Context7",
+      "kind": "connector",
+      "purpose": "Retrieve current, version-specific library documentation and examples.",
+      "documentation": "https://context7.com/docs/overview",
+      "access": "Check the provider's current access requirements and quotas.",
+      "remote": "https://mcp.context7.com/mcp",
+      "local_command": null,
+      "pricing": {
+        "source": "https://context7.com/plans",
+        "label": "Free US$0 (1,000 calls/month). Pro US$10/seat/month; 2,000 included calls, then US$5/1,000. Private parsing extra.",
+        "plans": [
+          {
+            "id": "existing",
+            "label": "Use my existing account / installation",
+            "amount": null,
+            "unit": "existing"
+          },
+          {
+            "id": "free",
+            "label": "Free",
+            "amount": 0,
+            "unit": "month"
+          },
+          {
+            "id": "pro",
+            "label": "Pro per seat",
+            "amount": 10,
+            "unit": "month"
+          }
+        ],
+        "reviewed_at": "2026-11-10"
+      }
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright MCP",
+      "kind": "connector",
+      "purpose": "Exercise browser journeys, forms, logins and mobile-sized layouts.",
+      "documentation": "https://github.com/microsoft/playwright-mcp",
+      "access": "Runs where your browser is available; use dedicated test accounts.",
+      "remote": null,
+      "local_command": [
+        "playwright-mcp"
+      ],
+      "pricing": {
+        "source": "https://github.com/microsoft/playwright-mcp/blob/main/package.json",
+        "label": "Open-source connector: no software licence fee. Your computer, browser infrastructure and AI usage may cost money.",
+        "plans": [
+          {
+            "id": "existing",
+            "label": "Use my existing account / installation",
+            "amount": null,
+            "unit": "existing"
+          },
+          {
+            "id": "local",
+            "label": "Use my local installation",
+            "amount": 0,
+            "unit": "licence"
+          }
+        ],
+        "reviewed_at": "2026-11-10"
+      }
+    },
+    {
+      "id": "chrome",
+      "name": "Chrome DevTools MCP",
+      "kind": "connector",
+      "purpose": "Diagnose browser console errors, network failures and performance.",
+      "documentation": "https://developer.chrome.com/docs/devtools/agents",
+      "access": "Requires access to a controlled browser session.",
+      "remote": null,
+      "local_command": [
+        "chrome-devtools-mcp"
+      ],
+      "pricing": {
+        "source": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/LICENSE",
+        "label": "Apache-2.0 connector: no software licence fee. Browser infrastructure and AI usage are separate.",
+        "plans": [
+          {
+            "id": "existing",
+            "label": "Use my existing account / installation",
+            "amount": null,
+            "unit": "existing"
+          },
+          {
+            "id": "local",
+            "label": "Use my local installation",
+            "amount": 0,
+            "unit": "licence"
+          }
+        ],
+        "reviewed_at": "2026-11-10"
+      }
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel MCP",
+      "kind": "connector",
+      "purpose": "Inspect deployment status, project context and diagnostic information.",
+      "documentation": "https://vercel.com/docs/mcp",
+      "access": "Your Vercel account and approved project permissions.",
+      "remote": "https://mcp.vercel.com",
+      "local_command": null,
+      "pricing": {
+        "source": "https://vercel.com/pricing",
+        "label": "Hobby US$0 for personal non-commercial use. Pro starts at US$20/month, with usage charges and taxes additional.",
+        "plans": [
+          {
+            "id": "existing",
+            "label": "Use my existing account / installation",
+            "amount": null,
+            "unit": "existing"
+          },
+          {
+            "id": "hobby",
+            "label": "Hobby, personal non-commercial only",
+            "amount": 0,
+            "unit": "month"
+          },
+          {
+            "id": "pro",
+            "label": "Pro starting price",
+            "amount": 20,
+            "unit": "month"
+          }
+        ],
+        "reviewed_at": "2026-11-10"
+      }
+    },
+    {
+      "id": "firebase",
+      "name": "Firebase MCP",
+      "kind": "connector",
+      "purpose": "Work with the Firebase services used by your project.",
+      "documentation": "https://firebase.google.com/docs/ai-assistance/mcp-server",
+      "access": "Your Google/Firebase identity; restrict the project and permissions.",
+      "remote": null,
+      "local_command": [
+        "firebase",
+        "mcp"
+      ],
+      "pricing": {
+        "source": "https://firebase.google.com/pricing",
+        "label": "Spark: no-cost within product quotas. Blaze: metered Google Cloud usage; no fixed total. A billing account may be required for selected services.",
+        "plans": [
+          {
+            "id": "existing",
+            "label": "Use my existing account / installation",
+            "amount": null,
+            "unit": "existing"
+          },
+          {
+            "id": "spark",
+            "label": "Spark within quotas",
+            "amount": 0,
+            "unit": "month"
+          },
+          {
+            "id": "blaze",
+            "label": "Blaze pay as you go",
+            "amount": null,
+            "unit": "usage"
+          }
+        ],
+        "reviewed_at": "2026-11-10"
+      }
+    },
+    {
+      "id": "sentry",
+      "name": "Sentry MCP",
+      "kind": "connector",
+      "purpose": "Investigate application errors using their diagnostic context.",
+      "documentation": "https://mcp.sentry.dev/",
+      "access": "Your Sentry organisation and approved project access.",
+      "remote": "https://mcp.sentry.dev/mcp",
+      "local_command": null,
+      "pricing": {
+        "source": "https://sentry.io/pricing/",
+        "label": "Current plan amount not verified. Review the provider's pricing before choosing or subscribing.",
+        "plans": [
+          {
+            "id": "existing",
+            "label": "Use my existing account / installation",
+            "amount": null,
+            "unit": "existing"
+          }
+        ],
+        "verified": false,
+        "reviewed_at": null
+      }
+    },
+    {
+      "id": "figma",
+      "name": "Figma MCP",
+      "kind": "connector",
+      "purpose": "Read authorised designs, components and assets for implementation.",
+      "documentation": "https://developers.figma.com/docs/figma-mcp-server/",
+      "access": "Your Figma account and access to the selected files.",
+      "remote": "https://mcp.figma.com/mcp",
+      "local_command": null,
+      "pricing": {
+        "source": "https://www.figma.com/pricing/",
+        "label": "Starter is free with limited access. Paid seats and MCP allowances depend on plan and billing interval; confirm the checkout quote.",
+        "plans": [
+          {
+            "id": "existing",
+            "label": "Use my existing account / installation",
+            "amount": null,
+            "unit": "existing"
+          },
+          {
+            "id": "starter",
+            "label": "Starter, limited access",
+            "amount": 0,
+            "unit": "month"
+          }
+        ],
+        "reviewed_at": "2026-11-10"
+      }
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe MCP",
+      "kind": "connector",
+      "purpose": "Work with payment products and subscriptions under approved permissions.",
+      "documentation": "https://docs.stripe.com/mcp",
+      "access": "Use test mode first; paid plans and live financial actions need approval.",
+      "remote": "https://mcp.stripe.com",
+      "local_command": null,
+      "pricing": {
+        "source": "https://stripe.com/au/pricing",
+        "label": "Transaction-based regional pricing and optional product fees. No fixed monthly total can be quoted without your country, payment methods and volume.",
+        "plans": [
+          {
+            "id": "existing",
+            "label": "Use my existing account / installation",
+            "amount": null,
+            "unit": "existing"
+          },
+          {
+            "id": "standard",
+            "label": "Standard regional transaction pricing",
+            "amount": null,
+            "unit": "transaction"
+          }
+        ],
+        "reviewed_at": "2026-11-10"
+      }
+    },
+    {
+      "id": "posthog",
+      "name": "PostHog MCP",
+      "kind": "connector",
+      "purpose": "Investigate usage and conversion signals and manage feature flags.",
+      "documentation": "https://posthog.com/docs/model-context-protocol",
+      "access": "Your PostHog project; review privacy and event collection.",
+      "remote": "https://mcp.posthog.com/mcp",
+      "local_command": null,
+      "pricing": {
+        "source": "https://posthog.com/pricing",
+        "label": "Product analytics includes 1 million events/month free, then usage charges. Other products and AI features have separate allowances and fees.",
+        "plans": [
+          {
+            "id": "existing",
+            "label": "Use my existing account / installation",
+            "amount": null,
+            "unit": "existing"
+          },
+          {
+            "id": "allowance",
+            "label": "Use included analytics allowance",
+            "amount": 0,
+            "unit": "allowance"
+          },
+          {
+            "id": "usage",
+            "label": "Usage-based plan",
+            "amount": null,
+            "unit": "usage"
+          }
+        ],
+        "reviewed_at": "2026-11-10"
+      }
+    },
+    {
+      "id": "resend",
+      "name": "Resend MCP",
+      "kind": "connector",
+      "purpose": "Manage transactional email configuration and delivery workflows.",
+      "documentation": "https://resend.com/docs/mcp-server",
+      "access": "Your Resend account and verified domain; sending requires authorisation.",
+      "remote": "https://mcp.resend.com/mcp",
+      "local_command": null,
+      "pricing": {
+        "source": "https://resend.com/pricing",
+        "label": "Free: US$0, 3,000 emails/month, 100/day. Pro: US$20/month, 50,000 emails; extra emails US$0.90/1,000. Other products may add charges.",
+        "plans": [
+          {
+            "id": "existing",
+            "label": "Use my existing account / installation",
+            "amount": null,
+            "unit": "existing"
+          },
+          {
+            "id": "free",
+            "label": "Free transactional",
+            "amount": 0,
+            "unit": "month"
+          },
+          {
+            "id": "pro",
+            "label": "Pro transactional",
+            "amount": 20,
+            "unit": "month"
+          }
+        ],
+        "reviewed_at": "2026-11-10"
+      }
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare MCP",
+      "kind": "connector",
+      "purpose": "Work with supported Cloudflare services through scoped tools.",
+      "documentation": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+      "access": "Your Cloudflare account and service-specific permissions.",
+      "remote": null,
+      "local_command": null,
+      "pricing": {
+        "source": "https://developers.cloudflare.com/workers/platform/pricing/",
+        "label": "Workers Free within quotas; Workers Paid minimum US$5/month plus usage. Other Cloudflare products have their own pricing.",
+        "plans": [
+          {
+            "id": "existing",
+            "label": "Use my existing account / installation",
+            "amount": null,
+            "unit": "existing"
+          },
+          {
+            "id": "free",
+            "label": "Workers Free within quotas",
+            "amount": 0,
+            "unit": "month"
+          },
+          {
+            "id": "paid",
+            "label": "Workers Paid minimum",
+            "amount": 5,
+            "unit": "month"
+          }
+        ],
+        "reviewed_at": "2026-11-10"
+      }
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase MCP",
+      "kind": "connector",
+      "purpose": "Inspect and work with a project's Supabase backend.",
+      "documentation": "https://supabase.com/docs/guides/ai-tools/mcp",
+      "access": "Optional for Supabase projects; do not replace an existing backend without approval.",
+      "remote": "https://mcp.supabase.com/mcp",
+      "local_command": null,
+      "pricing": {
+        "source": "https://supabase.com/pricing",
+        "label": "Free US$0 with limits. Pro from US$25/month; extra projects, compute and usage can add charges.",
+        "plans": [
+          {
+            "id": "existing",
+            "label": "Use my existing account / installation",
+            "amount": null,
+            "unit": "existing"
+          },
+          {
+            "id": "free",
+            "label": "Free",
+            "amount": 0,
+            "unit": "month"
+          },
+          {
+            "id": "pro",
+            "label": "Pro starting price",
+            "amount": 25,
+            "unit": "month"
+          }
+        ],
+        "reviewed_at": "2026-11-10"
+      }
+    },
+    {
+      "id": "vault",
+      "name": "Google Secret Manager bridge",
+      "kind": "API integration",
+      "purpose": "Keep provider credentials behind a separately configured broker.",
+      "documentation": "https://cloud.google.com/secret-manager/docs",
+      "access": "Developer-owned cloud project, isolated identity and per-secret IAM access.",
+      "remote": null,
+      "local_command": null,
+      "pricing": {
+        "source": "https://cloud.google.com/secret-manager/pricing",
+        "label": "Google Secret Manager is metered by active versions and access operations, with a free allowance. Broker hosting and other cloud usage are separate.",
+        "plans": [
+          {
+            "id": "existing",
+            "label": "Use my existing account / installation",
+            "amount": null,
+            "unit": "existing"
+          },
+          {
+            "id": "usage",
+            "label": "Google Cloud metered usage",
+            "amount": null,
+            "unit": "usage"
+          }
+        ],
+        "reviewed_at": "2026-11-10"
+      }
+    },
+    {
+      "id": "compound",
+      "name": "Compound Engineering",
+      "kind": "skill / workflow",
+      "purpose": "Apply structured investigation, review, verification and reusable lessons.",
+      "documentation": "https://github.com/EveryInc/compound-engineering-plugin",
+      "access": "Separate skill/plugin setup. Selecting it does not install the external plugin.",
+      "remote": null,
+      "local_command": null,
+      "pricing": {
+        "source": "https://github.com/EveryInc/compound-engineering-plugin",
+        "label": "MIT-licensed open-source plugin: no software licence fee. Your coding client, AI model/subscription and infrastructure are billed separately.",
+        "plans": [
+          {
+            "id": "existing",
+            "label": "Use my existing installation",
+            "amount": null,
+            "unit": "existing"
+          },
+          {
+            "id": "opensource",
+            "label": "MIT plugin software",
+            "amount": 0,
+            "unit": "licence"
+          }
+        ],
+        "reviewed_at": "2026-11-10"
+      }
+    }
+  ]
+}

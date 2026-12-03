@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "repair": {
+    "enabled": false,
+    "approved_paths": [],
+    "max_files": 8,
+    "instructions": "Fix one clear, evidenced defect (for example a broken link, a typo, an accessibility error or a failing test)."
+  },
+  "protected": {
+    "segments": [
+      "api",
+      "auth",
+      "admin",
+      "payments",
+      "billing",
+      "migrations",
+      "rules"
+    ],
+    "keywords": [
+      "auth",
+      "session",
+      "token",
+      "secret",
+      "password",
+      "payment",
+      "billing",
+      "stripe",
+      "paypal",
+      "firebase",
+      "firestore"
+    ],
+    "files": []
+  },
+  "checks": {
+    "node_version": "22",
+    "install": [
+      "npm",
+      "ci",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "commands": [
+      [
+        "npm",
+        "test"
+      ],
+      [
+        "npm",
+        "run",
+        "build"
+      ]
+    ],
+    "placeholder_env": {},
+    "timeout_seconds": 1200
+  },
+  "deployment": {
+    "status_context_prefix": "Vercel",
+    "timeout_seconds": 900
+  },
+  "preview_isolation": {
+    "required": true,
+    "owner_attestation": {
+      "verified_by": "",
+      "verified_on": "",
+      "checked": "Vercel -> Project -> Settings -> Environment Variables, filtered to Preview"
+    },
+    "attestation_max_age_days": 90,
+    "sensitive_keys": [],
+    "must_differ_keys": [],
+    "required_preview_prefix": {},
+    "forbidden_preview_hosts": {}
+  },
+  "research": {
+    "watch_packages": []
+  },
+  "development": {
+    "enabled": false,
+    "approved_paths": [],
+    "max_files": 8
+  },
+  "recovery": {
+    "enabled": false,
+    "send_logs_to_ai": false,
+    "approved_paths": [],
+    "_note": "Automatic recovery when the default branch's Vercel deployment is RED. Needs your own VERCEL_TOKEN secret. send_logs_to_ai=true is your explicit consent to give Claude the redacted build log. approved_paths empty = use repair.approved_paths. At most 2 attempts per RED commit; always a draft PR."
+  }
+}

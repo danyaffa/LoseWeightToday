@@ -1,0 +1,238 @@
+# Master of All Skills — per-app agent. Acts on THIS repository only.
+# Inert until the repository variable MOS_ENABLED is set to "yes".
+# Stop future runs: set MOS_ENABLED=no (or: gh workflow disable mos-agent.yml).
+# Cancel an active run: Actions tab -> run -> "Cancel workflow" (or: gh run cancel <run-id>).
+name: MOS Agent
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: inspect (checks + deployment), research (proposals only), repair or build (bounded, draft PR), recover (failed Vercel deployment)
+        required: true
+        type: choice
+        options: [inspect, research, repair, build, recover]
+  # Automatic recovery: Vercel posts a commit status. Only runs for the default branch, and only acts when
+  # MOS_ENABLED=yes AND recovery.enabled=true in .mos/config.json.
+  status:
+  # Scheduled runs are NOT enabled by the installer. To enable inspection/research
+  # later, uncomment and keep repair manual until it has been supervised:
+  # schedule:
+  #   - cron: '23 3 * * *'
+permissions: {}
+concurrency:
+  group: mos-agent-${{ github.repository }}
+  cancel-in-progress: false
+env:
+  TASK: ${{ inputs.task || 'inspect' }}
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      enabled: ${{ steps.g.outputs.enabled }}
+      node: ${{ steps.g.outputs.node }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .mos
+      - id: g
+        env:
+          MOS_ENABLED: ${{ vars.MOS_ENABLED }}
+        run: |
+          node=$(python3 -c 'import json;print(json.load(open(".mos/config.json")).get("checks",{}).get("node_version","22"))')
+          echo "node=$node" >> "$GITHUB_OUTPUT"
+          if [ "$MOS_ENABLED" = "yes" ]; then echo "enabled=true" >> "$GITHUB_OUTPUT";
+          else echo "enabled=false" >> "$GITHUB_OUTPUT"; echo "MOS agent is stopped (MOS_ENABLED != yes). Nothing ran." >> "$GITHUB_STEP_SUMMARY"; fi
+
+  inspect:
+    needs: guard
+    if: needs.guard.outputs.enabled == 'true' && github.event_name != 'status' && (inputs.task || 'inspect') == 'inspect'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      statuses: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ needs.guard.outputs.node }}
+      - name: Agent self-test
+        run: python3 -m unittest discover -s .mos/agent/tests -v
+      - name: Inspect (checks run here; host CI is not relied on)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MOS_OUT: mos-out
+        run: python3 .mos/agent/inspect_app.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mos-inspect
+          path: mos-out/
+          retention-days: 90
+
+  research:
+    needs: guard
+    if: needs.guard.outputs.enabled == 'true' && github.event_name != 'status' && (inputs.task || 'inspect') == 'research'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ needs.guard.outputs.node }}
+      - name: Research (no credentials, no write access; internet content is untrusted)
+        env:
+          MOS_OUT: mos-out
+        run: python3 .mos/agent/research.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mos-research
+          path: mos-out/
+          retention-days: 90
+
+  repair:
+    needs: guard
+    if: needs.guard.outputs.enabled == 'true' && inputs.task == 'repair'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      pull-requests: write
+      statuses: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ needs.guard.outputs.node }}
+      - name: Agent self-test
+        run: python3 -m unittest discover -s .mos/agent/tests -v
+      - name: Install Claude Code CLI (pinned)
+        run: npm install -g @anthropic-ai/claude-code@2.1.319
+      - name: Bounded repair (isolation -> edit -> checks -> push -> exact-commit gate -> draft PR)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          # Claude connection: either one (set up via Claude Code's /install-github-app, or a pasted key).
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Optional: automatic Preview isolation proof. Without it, the owner attestation in .mos/config.json is used.
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          MOS_OUT: mos-out
+        run: python3 .mos/agent/repair.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mos-repair
+          path: mos-out/
+          retention-days: 90
+
+  build:
+    needs: guard
+    if: needs.guard.outputs.enabled == 'true' && inputs.task == 'build'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      pull-requests: write
+      statuses: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ needs.guard.outputs.node }}
+      - name: Agent self-test
+        run: python3 -m unittest discover -s .mos/agent/tests -v
+      - name: Install Claude Code CLI (pinned)
+        run: npm install -g @anthropic-ai/claude-code@2.1.319
+      - name: Approved build (isolation -> edit -> checks -> push -> exact-commit gate -> draft PR)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          # Claude connection: either one (set up via Claude Code's /install-github-app, or a pasted key).
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Optional: automatic Preview isolation proof. Without it, the owner attestation in .mos/config.json is used.
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          MOS_OUT: mos-out
+        run: python3 .mos/agent/development.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mos-build
+          path: mos-out/
+          retention-days: 90
+
+  recover:
+    needs: guard
+    # Manual, or a Vercel status on the default branch (failure/error to recover, success to confirm GREEN).
+    if: >-
+      needs.guard.outputs.enabled == 'true' && (inputs.task == 'recover' || (github.event_name == 'status'
+      && startsWith(github.event.context, 'Vercel') && contains(fromJSON('["failure","error","success"]'), github.event.state)
+      && contains(github.event.branches.*.name, github.event.repository.default_branch)))
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      pull-requests: write
+      statuses: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ needs.guard.outputs.node }}
+      - name: Agent self-test (includes log-redaction self-test)
+        run: python3 -m unittest discover -s .mos/agent/tests -v
+      - name: Install Claude Code CLI (pinned)
+        run: npm install -g @anthropic-ai/claude-code@2.1.319
+      - name: Recover (RED check -> Vercel log, redacted -> classify -> max 2 bounded fixes -> draft PR)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Your own Vercel token (read access to this project's deployments and build logs).
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          MOS_OUT: mos-out
+        run: python3 .mos/agent/recover.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mos-recover
+          path: mos-out/
+          retention-days: 90
+
+  report:
+    needs: [guard, inspect, research, repair, build, recover]
+    if: always() && needs.guard.outputs.enabled == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .mos
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mos-*
+          path: mos-out
+      - name: Audit trail (run summary + tracking issue)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MOS_OUT: mos-out
+        run: python3 .mos/agent/report.py

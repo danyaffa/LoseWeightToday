@@ -1,0 +1,90 @@
+{
+ ".github/workflows/mos-agent.yml": [
+  "13020e51221d020e5a38292b5c426a0c3661840a5b6afa1d63842345b87c3c74",
+  "382894d391bc547dff76b741da7fc61bbe7baf3fb7f25bf62dd0fbe8cb77dd4f",
+  "c742f105aba89cd20af369c74ae772cc0852ac1f03bfc7d90a54f251cb0c9810"
+ ],
+ ".mos/.gitignore": [
+  "51b6db4aec89d32e07936ddf0631daf2ac5b27eabb4dec48d7ed01719b801eef"
+ ],
+ ".mos/README.md": [
+  "6e4cc5fc4b302d81d351173c9657b20b11a2e3021c270f6d911623d9718999bf",
+  "910d84142c04c70095776b2bcb1219b4187f0a08adcfaf0acf0c3e8ad9b9b7b8",
+  "9e1f66f9ec3c3480177cbe091a415f26044821bd16752409a69ebff45ceca854",
+  "c06a22407d18cfea8c2533214b02ded7de89fb8802cbb3c858da9e1d2a0143bc",
+  "fd2d00ece92493be0c885bda12b6309f1086f08b4491667d8ae1a0afbd22b669"
+ ],
+ ".mos/RECOVERY.md": [
+  "772e4609e0260f3b77014d8c41b7b6cfa7e259dfca57f346f576f7a93901e1ca",
+  "d88b2ad7587bbcd034e257fe6b4609552e705eb92cee3785397b08f09b516074"
+ ],
+ ".mos/agent/checks.py": [
+  "2e8ac483091fcbe5db9cf108ce499ee763f14dc7466f03f86d0a60c1991384af"
+ ],
+ ".mos/agent/common.py": [
+  "27a73d02f1814aec5f5d556bd82af64adb3a14ff05961d75952a922ad853f2dc",
+  "3e018523e66e7b07c759c20036c236e195fe85137b4fe309ac7eca3a2bdcdb73",
+  "ae2d8882ade778e9cb0683cbcb71bb90023e6afc89ca3e6f443fa124c1b8d8f6"
+ ],
+ ".mos/agent/development.py": [
+  "bfebe801c849d15f8ee12d729b495bb466d754c6adaa41daa2b1c98d209266ff"
+ ],
+ ".mos/agent/github.py": [
+  "d728db8ffe369b07a0f58e52010fb8a1b0f025e1842ab3f4cec96fa5089cb0b0"
+ ],
+ ".mos/agent/inspect_app.py": [
+  "5577868e88bed15de1f82b0cd365453c0b56004a0f0f649571b13aa8f23e8a2d"
+ ],
+ ".mos/agent/isolation.py": [
+  "9825d035a89facef319b8fbd46909b912e37cfa602e72c65cafa9244b0ca7315"
+ ],
+ ".mos/agent/learning.py": [
+  "6712d26cfd78bdc6159bc65da77bb5cc064e114da5ebbb6414ce40fb79190391",
+  "6be3c5e64cb34785fdf966c465c09a143bbd5ee4f040e7194db644e99b94a11d"
+ ],
+ ".mos/agent/recover.py": [
+  "b77cc3681c33d69b089e396f3171a4f0275116d2d91fc00dac5829ba89b87907"
+ ],
+ ".mos/agent/repair.py": [
+  "3a292529940370a2142168cbeef3138bfe48e11760f8a57f3242655ff9fc8aec",
+  "46574354e6b2b9c96d3d2be5c5d19bf44296e6e2dfa705d9cefa89d27a0acc54",
+  "66e70536a51a2dd71f7af52a47366c6ee9e0bea65a74e57094bbb1f629dc40d7",
+  "830018996891d153acf2b5350d2cabc7a66e162dd1bc8c929fc553faa1c7b2ce",
+  "e9df766c9a04b440ba695d14adf306604db167b41c80a454b94ca8194c6b47a8"
+ ],
+ ".mos/agent/report.py": [
+  "6102d02ed32ba5061761d82150d44d47fe0cd81199e29bc345170f1ca96391b8",
+  "ae5e6ef1f6e40e0fe9f932dd98b510cb9efabeac9d6fca3946ff0c089b1523ed"
+ ],
+ ".mos/agent/research.py": [
+  "15fbe5121890881359ef876bae93c399c7110956d26e456edb112f22325e571c",
+  "3f53e2b53f9ee6ca2de9b468c970ddc56d84481d4778bb8d803f796a763f3285"
+ ],
+ ".mos/agent/tests/test_agent.py": [
+  "42f158ba034c80ba74f736baae3ec3b6f40bee48498f3ea85fd614694b3a66c2",
+  "b33b577269d1fc64347ade0bcbd11b3ccaebbd14184d6e5e4e8fc0ae0ac879be"
+ ],
+ ".mos/agent/tests/test_development.py": [
+  "a5f4434760c46c7f2abcde6e36f2fe41523db5f84c0c11cdce740abfb00e9362"
+ ],
+ ".mos/agent/tests/test_learning.py": [
+  "716c5382fc880a9c7f1b2a5999c522562134fd2bd7e21c1b6286d283a72588ec",
+  "8d8515a5d2d5ee1bfcf6928f41f4e4368277e11b5c31160d0be9c38826b040a5"
+ ],
+ ".mos/agent/tests/test_recover.py": [
+  "41a98ea3749c88f7994f9fc37f7d67be6d25d890b5b6ebea532544d903bc680a"
+ ],
+ ".mos/agent/tests/test_repair_simulation.py": [
+  "3602a40987b5c1a78309b6e851b95aa906437d515c6346b9078df34f70173b12",
+  "aa120d565fb1388c5380e0e6bb89c32aef5786594ce49951ab9b07cb92185322"
+ ],
+ ".mos/agent/vercel_logs.py": [
+  "839da3dc9260d9dae85ddc01cb6f4b91385be5bd873f4dd3a7396f6929cbc5eb",
+  "f8f74acc1e30e945d04d2544f6f9479d8ce582e105786df813ff9f2c0382faa5"
+ ],
+ ".mos/config.example.json": [
+  "17cad2a64bfe567b77fec40f91f6252a603f39f511c9dc79b491f70eb7ea1835",
+  "d70ab534633ec0391dd4149ec3d04ee058f6b934554e4263cbe4b57cadf5bd59",
+  "ff9901d721153f80843f7e85adce8c23ac4b06c32b982fc2fc6b56f30bfbd1f8"
+ ]
+}

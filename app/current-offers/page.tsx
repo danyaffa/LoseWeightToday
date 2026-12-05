@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ShopLandingPage, { defaultFaqs } from "@/components/ShopLandingPage";
-import { buildLandingSchema, siteUrl } from "@/lib/landingSchema";
+import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/lib/landingSchema";
 
 const pageUrl = `${siteUrl}/current-offers`;
 
@@ -22,6 +22,7 @@ const structuredData = buildLandingSchema({
   pageName: "Current Herbalife Offers Australia | Lose Weight Today",
   breadcrumbLabel: "Current Herbalife Offers Australia",
   faqs: defaultFaqs,
+  parentCrumb: HUB_PARENT,
 });
 
 export default function CurrentOffersPage() {
@@ -33,6 +34,8 @@ export default function CurrentOffersPage() {
         h1="Current Herbalife Offers Australia"
         intro="Current Herbalife offers, member pricing and promotions are available through the official GoHerbalife platform. Create an account or log in to view the deals currently available to you. Lose Weight Today is operated by Jaffa and Dan Leffler, Herbalife Independent Members in Melbourne."
         trackingPrefix="current_offers"
+        parentLink={{ label: HUB_PARENT.name, href: HUB_PARENT.path }}
+        relatedLinks={[LANDING_PAGE_LINKS.delivery, LANDING_PAGE_LINKS.hub, LANDING_PAGE_LINKS.formula1]}
       />
     </>
   );

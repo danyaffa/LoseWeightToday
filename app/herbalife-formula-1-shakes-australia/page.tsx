@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ShopLandingPage, { defaultFaqs, GOHERBALIFE_SHOP_URL } from "@/components/ShopLandingPage";
-import { buildLandingSchema, siteUrl } from "@/lib/landingSchema";
+import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/lib/landingSchema";
 
 const pageUrl = `${siteUrl}/herbalife-formula-1-shakes-australia`;
 
@@ -38,6 +38,7 @@ const structuredData = buildLandingSchema({
   breadcrumbLabel: "Herbalife Formula 1 Shakes Australia",
   faqs: defaultFaqs,
   productSchema,
+  parentCrumb: HUB_PARENT,
 });
 
 export default function Formula1Page() {
@@ -49,6 +50,8 @@ export default function Formula1Page() {
         h1="Herbalife Formula 1 Shakes Australia"
         intro="Herbalife Formula 1 shakes are meal-replacement shake products designed to support balanced everyday nutrition. Lose Weight Today helps customers in Melbourne and across Australia explore available Formula 1 flavours and order through the official GoHerbalife catalogue."
         trackingPrefix="herbalife_formula_1_shakes_australia"
+        parentLink={{ label: HUB_PARENT.name, href: HUB_PARENT.path }}
+        relatedLinks={[LANDING_PAGE_LINKS.protein, LANDING_PAGE_LINKS.weightManagement, LANDING_PAGE_LINKS.currentOffers]}
       />
     </>
   );

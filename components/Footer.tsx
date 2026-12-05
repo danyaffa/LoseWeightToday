@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         {/* Column 1: About */}
         <div>
-          <h3 className="font-heading font-bold text-lg mb-4 text-herbalife-green">Lose Weight Today</h3>
+          <h2 className="font-heading font-bold text-lg mb-4">Lose Weight Today</h2>
           <p className="text-gray-300 text-sm leading-relaxed">
             Jaffa and Dan Leffler
           </p>
@@ -19,7 +19,7 @@ export default function Footer() {
 
         {/* Column 2: Quick Links */}
         <div>
-          <h3 className="font-heading font-bold text-lg mb-4">Quick Links</h3>
+          <h2 className="font-heading font-bold text-lg mb-4">Quick Links</h2>
           <ul className="space-y-2 text-sm">
             <li><Link href="/herbalife-products-australia" className="text-gray-300 hover:text-herbalife-green transition-colors">Herbalife Products Australia</Link></li>
             <li><Link href="/wellness-evaluation" className="text-gray-300 hover:text-herbalife-green transition-colors">Free Wellness Evaluation</Link></li>
@@ -33,7 +33,7 @@ export default function Footer() {
 
         {/* Column 3: Products */}
         <div>
-          <h3 className="font-heading font-bold text-lg mb-4">Products</h3>
+          <h2 className="font-heading font-bold text-lg mb-4">Products</h2>
           <ul className="space-y-2 text-sm">
             <li><a href="https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/699" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-herbalife-green transition-colors">Programs</a></li>
             <li><a href="https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/3201" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-herbalife-green transition-colors">Daily Nutrition</a></li>
@@ -45,7 +45,7 @@ export default function Footer() {
 
         {/* Column 4: Contact */}
         <div>
-          <h3 className="font-heading font-bold text-lg mb-4">Contact Us</h3>
+          <h2 className="font-heading font-bold text-lg mb-4">Contact Us</h2>
           <div className="space-y-3 text-sm text-gray-300">
             <div className="flex items-start gap-2">
               <svg className="w-5 h-5 text-herbalife-green flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

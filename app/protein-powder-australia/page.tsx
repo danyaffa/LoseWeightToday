@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ShopLandingPage, { defaultFaqs } from "@/components/ShopLandingPage";
-import { buildLandingSchema, siteUrl } from "@/lib/landingSchema";
+import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/lib/landingSchema";
 
 const pageUrl = `${siteUrl}/protein-powder-australia`;
 
@@ -22,6 +22,7 @@ const structuredData = buildLandingSchema({
   pageName: "Protein Powder & Protein Shakes Australia | Herbalife Options",
   breadcrumbLabel: "Protein Powder & Protein Shakes Australia",
   faqs: defaultFaqs,
+  parentCrumb: HUB_PARENT,
 });
 
 export default function ProteinPowderPage() {
@@ -33,6 +34,8 @@ export default function ProteinPowderPage() {
         h1="Protein Powder & Protein Shakes Australia"
         intro="Looking for protein powder or protein shakes in Australia? Herbalife offers protein products for people seeking convenient nutritional support alongside a balanced diet and active lifestyle. Jaffa and Dan Leffler, Herbalife Independent Members in Melbourne, can help you compare available options and order through GoHerbalife."
         trackingPrefix="protein_powder_australia"
+        parentLink={{ label: HUB_PARENT.name, href: HUB_PARENT.path }}
+        relatedLinks={[LANDING_PAGE_LINKS.formula1, LANDING_PAGE_LINKS.sportsNutrition, LANDING_PAGE_LINKS.vitamins]}
       />
     </>
   );

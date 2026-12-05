@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ShopLandingPage, { defaultFaqs } from "@/components/ShopLandingPage";
-import { buildLandingSchema } from "@/lib/landingSchema";
+import { buildLandingSchema, LANDING_PAGE_LINKS } from "@/lib/landingSchema";
 
 const pageUrl = "https://www.loseweighttoday.com.au/herbalife-products-australia";
 
@@ -19,36 +19,14 @@ export const metadata: Metadata = {
 };
 
 const categories = [
-  {
-    title: "Formula 1 Shakes",
-    description: "Meal-replacement shakes available in a range of flavours.",
-    href: "/herbalife-formula-1-shakes-australia",
-  },
-  {
-    title: "Protein Products",
-    description: "Protein shakes and supplements for everyday nutrition and active lifestyles.",
-    href: "/protein-powder-australia",
-  },
-  {
-    title: "Vitamins & Supplements",
-    description: "Daily nutrition, fibre, herbal teas and targeted supplements.",
-    href: "/vitamins-and-supplements-australia",
-  },
-  {
-    title: "Weight Management",
-    description: "Programs and products designed to support balanced nutrition goals.",
-    href: "/herbalife-weight-management-programs",
-  },
-  {
-    title: "Sports Nutrition",
-    description: "Products for training, hydration, energy and recovery support.",
-    href: "/herbalife-sports-nutrition",
-  },
-  {
-    title: "Current Offers",
-    description: "Log in or create a GoHerbalife account to view available member offers.",
-    href: "/current-offers",
-  },
+  LANDING_PAGE_LINKS.formula1,
+  LANDING_PAGE_LINKS.protein,
+  LANDING_PAGE_LINKS.vitamins,
+  LANDING_PAGE_LINKS.weightManagement,
+  LANDING_PAGE_LINKS.sportsNutrition,
+  LANDING_PAGE_LINKS.currentOffers,
+  LANDING_PAGE_LINKS.delivery,
+  LANDING_PAGE_LINKS.wellnessEvaluation,
 ];
 
 const structuredData = buildLandingSchema({
@@ -79,7 +57,7 @@ export default function HerbalifeProductsAustraliaPage() {
                   className="bg-white rounded-xl p-6 shadow-sm hover:shadow-lg transition-shadow border border-gray-100 group"
                 >
                   <h3 className="font-heading font-bold text-lg text-gray-900 group-hover:text-herbalife-green transition-colors mb-2">
-                    {cat.title}
+                    {cat.label}
                   </h3>
                   <p className="text-gray-600 text-sm">{cat.description}</p>
                 </Link>

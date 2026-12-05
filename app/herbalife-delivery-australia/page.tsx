@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ShopLandingPage, { defaultFaqs } from "@/components/ShopLandingPage";
-import { buildLandingSchema, siteUrl } from "@/lib/landingSchema";
+import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/lib/landingSchema";
 
 const pageUrl = `${siteUrl}/herbalife-delivery-australia`;
 
@@ -22,6 +22,7 @@ const structuredData = buildLandingSchema({
   pageName: "Herbalife Delivery Australia | Order Online | Lose Weight Today",
   breadcrumbLabel: "Herbalife Delivery Australia",
   faqs: defaultFaqs,
+  parentCrumb: HUB_PARENT,
 });
 
 export default function DeliveryPage() {
@@ -33,6 +34,8 @@ export default function DeliveryPage() {
         h1="Herbalife Delivery Australia"
         intro="Customers across Australia can order Herbalife products online through the official GoHerbalife platform. Lose Weight Today provides product guidance and support, while orders, payment, shipping and fulfilment are handled through GoHerbalife."
         trackingPrefix="herbalife_delivery_australia"
+        parentLink={{ label: HUB_PARENT.name, href: HUB_PARENT.path }}
+        relatedLinks={[LANDING_PAGE_LINKS.currentOffers, LANDING_PAGE_LINKS.hub, LANDING_PAGE_LINKS.wellnessEvaluation]}
       />
     </>
   );

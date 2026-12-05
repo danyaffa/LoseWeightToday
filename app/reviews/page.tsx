@@ -313,7 +313,7 @@ export default function ReviewsPage() {
               <div key={review.name} className="bg-gray-50 rounded-xl p-6 border border-gray-100 flex flex-col">
                 <div className="flex items-center justify-between mb-3">
                   <StarRating rating={review.rating} />
-                  <span className="text-xs text-gray-400">{review.time}</span>
+                  <span className="text-xs text-gray-500">{review.time}</span>
                 </div>
                 {review.text ? (
                   <p className="text-gray-700 mb-4 text-sm leading-relaxed">&ldquo;{review.text}&rdquo;</p>

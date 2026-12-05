@@ -52,6 +52,8 @@ export default function ShopLandingPage({
   trackingPrefix,
   children,
   lastUpdated = LANDING_PAGES_LAST_UPDATED_DISPLAY,
+  parentLink,
+  relatedLinks,
 }: {
   breadcrumbLabel: string;
   h1: string;
@@ -60,6 +62,8 @@ export default function ShopLandingPage({
   trackingPrefix: string;
   children?: React.ReactNode;
   lastUpdated?: string;
+  parentLink?: { label: string; href: string };
+  relatedLinks?: { label: string; description: string; href: string }[];
 }) {
   return (
     <>
@@ -70,6 +74,14 @@ export default function ShopLandingPage({
               Home
             </Link>
             <span className="mx-2">&rsaquo;</span>
+            {parentLink && (
+              <>
+                <Link href={parentLink.href} className="hover:underline">
+                  {parentLink.label}
+                </Link>
+                <span className="mx-2">&rsaquo;</span>
+              </>
+            )}
             <span>{breadcrumbLabel}</span>
           </nav>
           <h1 className="font-heading text-3xl md:text-5xl font-bold leading-tight mb-3">{h1}</h1>
@@ -115,6 +127,28 @@ export default function ShopLandingPage({
           </div>
         </div>
       </section>
+
+      {relatedLinks && relatedLinks.length > 0 && (
+        <section className="py-14 bg-white">
+          <div className="max-w-5xl mx-auto px-4">
+            <h2 className="font-heading text-2xl md:text-3xl font-bold text-gray-900 mb-8">You may also be looking for</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {relatedLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="bg-gray-50 rounded-xl p-6 border border-gray-100 hover:shadow-lg hover:border-herbalife-green transition-all group"
+                >
+                  <h3 className="font-heading font-bold text-gray-900 group-hover:text-herbalife-green transition-colors mb-1">
+                    {link.label}
+                  </h3>
+                  <p className="text-gray-600 text-sm">{link.description}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="py-14 bg-herbalife-green text-white">
         <div className="max-w-3xl mx-auto px-4 text-center">

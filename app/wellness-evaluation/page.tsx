@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ShopLandingPage, { defaultFaqs } from "@/components/ShopLandingPage";
-import { buildLandingSchema, siteUrl } from "@/lib/landingSchema";
+import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/lib/landingSchema";
 
 const pageUrl = `${siteUrl}/wellness-evaluation`;
 
@@ -31,6 +31,7 @@ const structuredData = buildLandingSchema({
   pageName: "Free Wellness Evaluation Melbourne & Australia | Lose Weight Today",
   breadcrumbLabel: "Free Wellness Evaluation",
   faqs,
+  parentCrumb: HUB_PARENT,
 });
 
 export default function WellnessEvaluationPage() {
@@ -43,6 +44,8 @@ export default function WellnessEvaluationPage() {
         intro="Book a complimentary wellness evaluation with Jaffa and Dan Leffler, Herbalife Independent Members in Melbourne. We discuss your current routine, nutrition preferences and goals, then suggest Herbalife products that may suit your needs. This is general wellness guidance, not medical advice."
         trackingPrefix="wellness_evaluation"
         faqs={faqs}
+        parentLink={{ label: HUB_PARENT.name, href: HUB_PARENT.path }}
+        relatedLinks={[LANDING_PAGE_LINKS.weightManagement, LANDING_PAGE_LINKS.hub, LANDING_PAGE_LINKS.currentOffers]}
       />
     </>
   );

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import BusinessOpportunityForm from "@/components/BusinessOpportunityForm";
 import { TrackedExternalLink } from "@/components/TrackedLink";
 
@@ -153,10 +154,12 @@ export default async function BusinessOpportunityPage({
                 Your membership pack includes a protein shake canister, shaker, spoon, and digital product catalogues
                 to get you started on your journey.
               </p>
-              <img
+              <Image
                 src="/Member-Pack.png"
                 alt="Herbalife Member Starter Pack"
-                className="mx-auto rounded-xl max-w-full"
+                width={991}
+                height={571}
+                className="mx-auto rounded-xl max-w-full h-auto"
               />
             </div>
           </div>

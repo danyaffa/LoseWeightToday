@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ShopLandingPage, { defaultFaqs } from "@/components/ShopLandingPage";
-import { buildLandingSchema, siteUrl } from "@/lib/landingSchema";
+import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/lib/landingSchema";
 
 const pageUrl = `${siteUrl}/herbalife-sports-nutrition`;
 
@@ -22,6 +22,7 @@ const structuredData = buildLandingSchema({
   pageName: "Herbalife Sports Nutrition Australia | Energy, Hydration & Recovery",
   breadcrumbLabel: "Herbalife Sports Nutrition Australia",
   faqs: defaultFaqs,
+  parentCrumb: HUB_PARENT,
 });
 
 export default function SportsNutritionPage() {
@@ -33,6 +34,8 @@ export default function SportsNutritionPage() {
         h1="Herbalife Sports Nutrition Australia"
         intro="Herbalife sports nutrition products are designed for people with active lifestyles who want convenient nutritional support around training. Options may include hydration, energy and recovery-focused products. Lose Weight Today helps Australian customers choose suitable products and order through GoHerbalife."
         trackingPrefix="herbalife_sports_nutrition"
+        parentLink={{ label: HUB_PARENT.name, href: HUB_PARENT.path }}
+        relatedLinks={[LANDING_PAGE_LINKS.protein, LANDING_PAGE_LINKS.formula1, LANDING_PAGE_LINKS.weightManagement]}
       />
     </>
   );

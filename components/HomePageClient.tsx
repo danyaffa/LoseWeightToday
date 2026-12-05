@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { trackCTAClick, trackProductClick, trackExternalLink, trackPhoneClick } from "@/lib/gtag";
 
 const productCategories = [
@@ -58,9 +59,12 @@ export default function HomePageClient() {
       {/* Hero Section */}
       <section className="relative bg-gradient-to-br from-herbalife-green to-green-800 text-white">
         <div className="max-w-7xl mx-auto px-4 py-20 md:py-32 flex flex-col items-center text-center">
-          <img
+          <Image
             src="/Logo.png"
             alt="Jaffa and Dan Leffler, Herbalife Independent Members"
+            width={1197}
+            height={315}
+            priority
             className="h-16 md:h-20 w-auto mb-8"
           />
           <h1 className="font-heading text-4xl md:text-6xl font-bold leading-tight mb-6">
@@ -135,10 +139,12 @@ export default function HomePageClient() {
                 </div>
               </div>
               <div className="flex justify-center">
-                <img
+                <Image
                   src="/seven-ways.png"
                   alt="7 Ways to Consume Formula 1 Shake Mix — Pancakes, Shake, Waffles, Muffin, Energy Bites, Oats, Shake Bowl"
-                  className="rounded-xl w-full max-w-lg"
+                  width={1026}
+                  height={1546}
+                  className="rounded-xl w-full max-w-lg h-auto"
                 />
               </div>
             </div>

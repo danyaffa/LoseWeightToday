@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ShopLandingPage, { defaultFaqs } from "@/components/ShopLandingPage";
-import { buildLandingSchema, siteUrl } from "@/lib/landingSchema";
+import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/lib/landingSchema";
 
 const pageUrl = `${siteUrl}/herbalife-weight-management-programs`;
 
@@ -22,6 +22,7 @@ const structuredData = buildLandingSchema({
   pageName: "Herbalife Weight Management Programs Australia | Lose Weight Today",
   breadcrumbLabel: "Herbalife Weight Management Programs Australia",
   faqs: defaultFaqs,
+  parentCrumb: HUB_PARENT,
 });
 
 export default function WeightManagementProgramsPage() {
@@ -33,6 +34,8 @@ export default function WeightManagementProgramsPage() {
         h1="Herbalife Weight Management Programs Australia"
         intro="Herbalife weight-management programs combine nutrition products with guidance to support balanced eating habits and personal wellness goals. Lose Weight Today provides product information and support for customers in Melbourne and across Australia. Results vary and depend on individual circumstances, diet and activity levels."
         trackingPrefix="herbalife_weight_management_programs"
+        parentLink={{ label: HUB_PARENT.name, href: HUB_PARENT.path }}
+        relatedLinks={[LANDING_PAGE_LINKS.formula1, LANDING_PAGE_LINKS.currentOffers, LANDING_PAGE_LINKS.wellnessEvaluation]}
       />
     </>
   );

@@ -50,9 +50,14 @@ export function isPrivateOrReservedIp(ip: string): boolean {
     }
     // Accept only ordinary global unicast IPv6; reject mapped/transition and
     // special-purpose ranges rather than allowing arbitrary IPv6.
-    const first = Number.parseInt(lower.split(':')[0], 16);
+    const groups = lower.split(':');
+    const first = Number.parseInt(groups[0], 16);
     if (!Number.isFinite(first) || first < 0x2000 || first > 0x3fff) return true;
-    if (first === 0x2002 || first === 0x3fff || first === 0x2001) return true;
+    if (first === 0x2002 || first === 0x3fff) return true;
+    // Teredo tunnelling is only 2001:0000::/32, not the whole 2001::/16 —
+    // googleapis.com's real AAAA records (2001:4860::/32) live in that wider
+    // range and were being blocked as a false positive.
+    if (first === 0x2001 && Number.parseInt(groups[1] || '0', 16) === 0) return true;
     return false;
   }
   return true;

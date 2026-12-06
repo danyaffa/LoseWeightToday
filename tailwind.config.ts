@@ -11,7 +11,7 @@ const config: Config = {
       colors: {
         herbalife: {
           green: "#007A3D",
-          orange: "#F47920",
+          orange: "#B35900",
           dark: "#1a1a1a",
           light: "#f5f5f5",
         },

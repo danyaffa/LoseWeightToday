@@ -68,8 +68,8 @@ export default function HomePageClient() {
             className="h-16 md:h-20 w-auto mb-8"
           />
           <h1 className="font-heading text-4xl md:text-6xl font-bold leading-tight mb-6">
-            Your Journey to a<br />
-            <span className="text-herbalife-orange">Healthier You</span> Starts Here
+            Your Journey to a Healthier You<br />
+            with <span className="text-herbalife-orange">Herbalife</span> Starts Here
           </h1>
           <p className="text-lg md:text-xl text-green-100 max-w-2xl mb-8">
             Personalised weight-management coaching, quality Herbalife nutrition products, and ongoing

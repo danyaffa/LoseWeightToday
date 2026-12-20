@@ -5,11 +5,11 @@ import { TrackedInternalLink } from "@/components/TrackedLink";
 export const metadata: Metadata = {
   title: "Before & After Weight-Loss Results – Real Client Transformations",
   description:
-    "Client stories from our Herbalife nutrition customers in Melbourne. These results are not typical. Individual results vary.",
+    "Client stories from our nutrition coaching customers in Melbourne. These results are not typical. Individual results vary.",
   alternates: { canonical: "https://www.loseweighttoday.com.au/before-and-after-results" },
   openGraph: {
     title: "Before & After Weight-Loss Results – Real Client Transformations",
-    description: "See real before and after weight-loss results from our Herbalife nutrition clients.",
+    description: "See real before and after weight-loss results from our nutrition coaching clients.",
     url: "https://www.loseweighttoday.com.au/before-and-after-results",
   },
 };

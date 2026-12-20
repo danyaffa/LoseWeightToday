@@ -3,12 +3,12 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Terms of Use",
   description:
-    "Terms of use for Lose Weight Today, operated by Jaffa and Dan Leffler, Herbalife Independent Members in Melbourne, Australia.",
+    "Terms of use for Lose Weight Today, operated by Jaffa and Dan Leffler, Independent Nutrition Members in Melbourne, Australia.",
   alternates: { canonical: "https://www.loseweighttoday.com.au/terms" },
   openGraph: {
     title: "Terms of Use – Lose Weight Today",
     description:
-      "Terms of use for Lose Weight Today, operated by Jaffa and Dan Leffler, Herbalife Independent Members in Melbourne, Australia.",
+      "Terms of use for Lose Weight Today, operated by Jaffa and Dan Leffler, Independent Nutrition Members in Melbourne, Australia.",
     url: "https://www.loseweighttoday.com.au/terms",
   },
 };

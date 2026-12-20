@@ -7,12 +7,12 @@ const pageUrl = `${siteUrl}/wellness-evaluation`;
 export const metadata: Metadata = {
   title: "Free Wellness Evaluation Melbourne & Australia",
   description:
-    "Book a complimentary wellness evaluation with Jaffa and Dan Leffler, Herbalife Independent Members in Melbourne. Get personalised product and nutrition guidance.",
+    "Book a complimentary wellness evaluation with Jaffa and Dan Leffler, Independent Nutrition Members in Melbourne. Get personalised product and nutrition guidance.",
   alternates: { canonical: pageUrl },
   openGraph: {
     title: "Free Wellness Evaluation Melbourne & Australia | Lose Weight Today",
     description:
-      "Book a complimentary wellness evaluation with Jaffa and Dan Leffler, Herbalife Independent Members in Melbourne.",
+      "Book a complimentary wellness evaluation with Jaffa and Dan Leffler, Independent Nutrition Members in Melbourne.",
     url: pageUrl,
   },
 };

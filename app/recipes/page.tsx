@@ -4,7 +4,7 @@ import Image from "next/image";
 export const metadata: Metadata = {
   title: "Delicious & Nutritious Recipes – Protein Shakes, Snacks & More",
   description:
-    "Simple, protein-packed Herbalife recipes to fuel your wellness journey — from refreshing shakes to satisfying snacks and soups. Easy to make, delicious to enjoy.",
+    "Simple, protein-packed recipes to fuel your wellness journey — from refreshing shakes to satisfying snacks and soups. Easy to make, delicious to enjoy.",
   alternates: { canonical: "https://www.loseweighttoday.com.au/recipes" },
   openGraph: {
     title: "Delicious & Nutritious Recipes – Protein Shakes, Snacks & More",
@@ -451,7 +451,7 @@ export default function RecipesPage() {
   const recipeSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Herbalife Shake & Snack Recipes",
+    name: "Shake & Snack Recipes",
     description:
       "Simple, protein-packed recipes to fuel your wellness journey.",
     itemListElement: recipes.map((r, i) => ({

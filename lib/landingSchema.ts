@@ -68,17 +68,17 @@ export function buildLandingSchema({
   return { "@context": "https://schema.org", "@graph": graph };
 }
 
-export const HUB_PARENT = { name: "Herbalife Products Australia", path: "/herbalife-products-australia" };
+export const HUB_PARENT = { name: "Nutrition Products Australia", path: "/herbalife-products-australia" };
 
 export const LANDING_PAGE_LINKS = {
-  hub: { label: "Herbalife Products Australia", description: "Browse all Herbalife product categories in one place.", href: "/herbalife-products-australia" },
-  formula1: { label: "Formula 1 Shakes", description: "Meal-replacement shakes available in a range of flavours.", href: "/herbalife-formula-1-shakes-australia" },
+  hub: { label: "Nutrition Products Australia", description: "Browse all nutrition product categories in one place.", href: "/herbalife-products-australia" },
+  formula1: { label: "Meal-Replacement Shakes", description: "Meal-replacement shakes available in a range of flavours.", href: "/herbalife-formula-1-shakes-australia" },
   protein: { label: "Protein Products", description: "Protein shakes and supplements for everyday nutrition and active lifestyles.", href: "/protein-powder-australia" },
   vitamins: { label: "Vitamins & Supplements", description: "Daily nutrition, fibre, herbal teas and targeted supplements.", href: "/vitamins-and-supplements-australia" },
   weightManagement: { label: "Weight Management", description: "Programs and products designed to support balanced nutrition goals.", href: "/herbalife-weight-management-programs" },
   sportsNutrition: { label: "Sports Nutrition", description: "Products for training, hydration, energy and recovery support.", href: "/herbalife-sports-nutrition" },
   currentOffers: { label: "Current Offers", description: "Log in or create a GoHerbalife account to view available member offers.", href: "/current-offers" },
-  delivery: { label: "Herbalife Delivery Australia", description: "How ordering, payment and delivery works through GoHerbalife.", href: "/herbalife-delivery-australia" },
+  delivery: { label: "Nutrition Product Delivery Australia", description: "How ordering, payment and delivery works through GoHerbalife.", href: "/herbalife-delivery-australia" },
   wellnessEvaluation: { label: "Free Wellness Evaluation", description: "Book a complimentary wellness evaluation and get personalised guidance.", href: "/wellness-evaluation" },
 };
 

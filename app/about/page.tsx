@@ -4,12 +4,12 @@ import { TrackedInternalLink } from "@/components/TrackedLink";
 export const metadata: Metadata = {
   title: "About Jaffa & Dan Leffler – Senior Executive Presidents 15K",
   description:
-    "Meet Jaffa and Dan Leffler, Herbalife Independent Members since 1993, helping Melbourne clients with health, energy, and lifestyle goals.",
+    "Meet Jaffa and Dan Leffler, Independent Nutrition Members since 1993, helping Melbourne clients with health, energy, and lifestyle goals.",
   alternates: { canonical: "https://www.loseweighttoday.com.au/about" },
   openGraph: {
     title: "About Jaffa & Dan Leffler – Senior Executive Presidents 15K",
     description:
-      "Meet Jaffa and Dan Leffler — Herbalife Independent Members since 1993. Helping people achieve health, energy, and lifestyle goals.",
+      "Meet Jaffa and Dan Leffler — Independent Nutrition Members since 1993. Helping people achieve health, energy, and lifestyle goals.",
     url: "https://www.loseweighttoday.com.au/about",
   },
 };

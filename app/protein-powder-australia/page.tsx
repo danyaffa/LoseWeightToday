@@ -5,21 +5,21 @@ import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/l
 const pageUrl = `${siteUrl}/protein-powder-australia`;
 
 export const metadata: Metadata = {
-  title: "Protein Powder & Protein Shakes Australia | Herbalife Options",
+  title: "Protein Powder & Protein Shakes Australia",
   description:
-    "Explore Herbalife protein products in Australia. Compare protein shakes and supplements for everyday nutrition, training and active lifestyles.",
+    "Explore protein products available in Australia. Compare protein shakes and supplements for everyday nutrition, training and active lifestyles.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Protein Powder & Protein Shakes Australia | Herbalife Options",
+    title: "Protein Powder & Protein Shakes Australia",
     description:
-      "Explore Herbalife protein products in Australia for everyday nutrition, training and active lifestyles.",
+      "Explore protein products available in Australia for everyday nutrition, training and active lifestyles.",
     url: pageUrl,
   },
 };
 
 const structuredData = buildLandingSchema({
   path: "/protein-powder-australia",
-  pageName: "Protein Powder & Protein Shakes Australia | Herbalife Options",
+  pageName: "Protein Powder & Protein Shakes Australia",
   breadcrumbLabel: "Protein Powder & Protein Shakes Australia",
   faqs: defaultFaqs,
   parentCrumb: HUB_PARENT,

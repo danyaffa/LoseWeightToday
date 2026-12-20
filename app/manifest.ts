@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Lose Weight Today - Jaffa and Dan Leffler, Herbalife Independent Members",
+    name: "Lose Weight Today - Jaffa and Dan Leffler, Independent Nutrition Members",
     short_name: "Lose Weight Today",
     description:
-      "Jaffa and Dan Leffler, Herbalife Independent Members in Melbourne. Personalised weight-loss coaching, nutrition plans & Herbalife products.",
+      "Jaffa and Dan Leffler, Independent Nutrition Members in Melbourne. Personalised weight-loss coaching, nutrition plans & quality nutrition products.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

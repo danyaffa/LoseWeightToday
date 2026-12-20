@@ -5,21 +5,21 @@ import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/l
 const pageUrl = `${siteUrl}/vitamins-and-supplements-australia`;
 
 export const metadata: Metadata = {
-  title: "Vitamins & Supplements Australia | Herbalife Nutrition Products",
+  title: "Vitamins & Supplements Australia",
   description:
-    "Browse Herbalife vitamins, herbal teas, fibre and supplements in Australia with Herbalife Independent Members in Melbourne.",
+    "Browse vitamins, herbal teas, fibre and supplements available in Australia with Independent Nutrition Members in Melbourne.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Vitamins & Supplements Australia | Herbalife Nutrition Products",
+    title: "Vitamins & Supplements Australia",
     description:
-      "Browse Herbalife vitamins, herbal teas, fibre and supplements in Australia with Herbalife Independent Members in Melbourne.",
+      "Browse vitamins, herbal teas, fibre and supplements available in Australia with Independent Nutrition Members in Melbourne.",
     url: pageUrl,
   },
 };
 
 const structuredData = buildLandingSchema({
   path: "/vitamins-and-supplements-australia",
-  pageName: "Vitamins & Supplements Australia | Herbalife Nutrition Products",
+  pageName: "Vitamins & Supplements Australia",
   breadcrumbLabel: "Vitamins & Supplements Australia",
   faqs: defaultFaqs,
   parentCrumb: HUB_PARENT,

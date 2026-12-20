@@ -5,14 +5,14 @@ import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/l
 const pageUrl = `${siteUrl}/herbalife-formula-1-shakes-australia`;
 
 export const metadata: Metadata = {
-  title: "Herbalife Formula 1 Shakes Australia",
+  title: "Meal-Replacement Shakes Australia",
   description:
-    "Learn about Herbalife Formula 1 shakes in Australia, including flavours, usage and how to order through GoHerbalife with Melbourne-based Herbalife Independent Members.",
+    "Learn about meal-replacement shakes available in Australia, including flavours, usage and how to order through GoHerbalife with Melbourne-based Independent Nutrition Members.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Herbalife Formula 1 Shakes Australia | Lose Weight Today",
+    title: "Meal-Replacement Shakes Australia | Lose Weight Today",
     description:
-      "Learn about Herbalife Formula 1 shakes in Australia and how to order through GoHerbalife with Melbourne-based Herbalife Independent Members.",
+      "Learn about meal-replacement shakes available in Australia and how to order through GoHerbalife with Melbourne-based Independent Nutrition Members.",
     url: pageUrl,
   },
 };
@@ -34,8 +34,8 @@ const productSchema = {
 
 const structuredData = buildLandingSchema({
   path: "/herbalife-formula-1-shakes-australia",
-  pageName: "Herbalife Formula 1 Shakes Australia | Lose Weight Today",
-  breadcrumbLabel: "Herbalife Formula 1 Shakes Australia",
+  pageName: "Meal-Replacement Shakes Australia | Lose Weight Today",
+  breadcrumbLabel: "Meal-Replacement Shakes Australia",
   faqs: defaultFaqs,
   productSchema,
   parentCrumb: HUB_PARENT,
@@ -46,8 +46,8 @@ export default function Formula1Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <ShopLandingPage
-        breadcrumbLabel="Herbalife Formula 1 Shakes Australia"
-        h1="Herbalife Formula 1 Shakes Australia"
+        breadcrumbLabel="Meal-Replacement Shakes Australia"
+        h1="Meal-Replacement Shakes Australia"
         intro="Herbalife Formula 1 shakes are meal-replacement shake products designed to support balanced everyday nutrition. Lose Weight Today helps customers in Melbourne and across Australia explore available Formula 1 flavours and order through the official GoHerbalife catalogue."
         trackingPrefix="herbalife_formula_1_shakes_australia"
         parentLink={{ label: HUB_PARENT.name, href: HUB_PARENT.path }}

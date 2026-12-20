@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { TrackedInternalLink, TrackedPhoneLink } from "@/components/TrackedLink";
 
 export const metadata: Metadata = {
-  title: "Q&A – Frequently Asked Questions About Herbalife & Weight Loss",
+  title: "Q&A – Frequently Asked Questions About Nutrition & Weight Loss",
   description:
-    "Answers to common questions about Herbalife products, weight loss, safety, dietary requirements, pricing, and our personalised coaching services.",
+    "Answers to common questions about nutrition products, weight loss, safety, dietary requirements, pricing, and our personalised coaching services.",
   alternates: { canonical: "https://www.loseweighttoday.com.au/925764824480" },
   openGraph: {
     title: "Q&A – Frequently Asked Questions",
-    description: "Answers to common questions about Herbalife products, weight loss, safety, and coaching.",
+    description: "Answers to common questions about nutrition products, weight loss, safety, and coaching.",
     url: "https://www.loseweighttoday.com.au/925764824480",
   },
 };

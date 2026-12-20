@@ -4,11 +4,11 @@ import { TrackedExternalLink } from "@/components/TrackedLink";
 export const metadata: Metadata = {
   title: "Client Reviews – What Our Customers Say",
   description:
-    "Read genuine client reviews and testimonials from our Herbalife nutrition customers in Melbourne. See why our clients love working with Jaffa and Dan.",
+    "Read genuine client reviews and testimonials from our nutrition coaching customers in Melbourne. See why our clients love working with Jaffa and Dan.",
   alternates: { canonical: "https://www.loseweighttoday.com.au/reviews" },
   openGraph: {
     title: "Client Reviews – What Our Customers Say",
-    description: "Read genuine client reviews and testimonials from our Herbalife nutrition customers.",
+    description: "Read genuine client reviews and testimonials from our nutrition coaching customers.",
     url: "https://www.loseweighttoday.com.au/reviews",
   },
 };
@@ -258,7 +258,7 @@ const reviewSchema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "@id": "https://www.loseweighttoday.com.au/#organization",
-  name: "Lose Weight Today - Jaffa and Dan Leffler, Herbalife Independent Members",
+  name: "Lose Weight Today - Jaffa and Dan Leffler, Independent Nutrition Members",
   aggregateRating: {
     "@type": "AggregateRating",
     ratingValue: "4.9",

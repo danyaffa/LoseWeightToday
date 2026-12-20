@@ -73,7 +73,8 @@ export default function HomePageClient() {
           </h1>
           <p className="text-lg md:text-xl text-green-100 max-w-2xl mb-8">
             Personalised weight-management coaching, quality Herbalife nutrition products, and ongoing
-            support from Jaffa and Dan Leffler, Herbalife Independent Members. Walk-in or shop online — 7 days a week.
+            support from Jaffa and Dan Leffler, Herbalife Independent Members based in Melbourne,
+            Australia. Walk-in locally or shop online Australia-wide — 7 days a week.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link

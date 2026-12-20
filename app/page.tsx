@@ -2,6 +2,57 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import HomePageClient from "@/components/HomePageClient";
 
+const siteUrl = "https://www.loseweighttoday.com.au";
+
+const faqs = [
+  {
+    question: "What is Herbalife?",
+    answer:
+      "Herbalife is a global nutrition company operating in more than 90 countries, known for its Formula 1 meal-replacement shakes, protein products and wellness coaching. In Australia, Herbalife products are supplied through Herbalife Independent Members such as Jaffa and Dan Leffler.",
+  },
+  {
+    question: "Is Herbalife available in Australia?",
+    answer:
+      "Yes. Herbalife products are available Australia-wide through Herbalife Independent Members. Jaffa and Dan Leffler are based in Caulfield North, Melbourne, and support customers locally and online across Australia.",
+  },
+  {
+    question: "How do I buy Herbalife products in Australia?",
+    answer:
+      "You can order Herbalife products online through the official Herbalife store linked from this website, with Australia-wide delivery, or contact Jaffa and Dan Leffler directly for local assistance in Melbourne.",
+  },
+  {
+    question: "What Herbalife products are most popular in Australia?",
+    answer:
+      "Formula 1 shakes, protein powders and the Quickstart weight-management program are among the most popular Herbalife products ordered by customers across Australia.",
+  },
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${siteUrl}/#webpage`,
+      url: siteUrl,
+      name: "Herbalife Distributors Melbourne | Herbalife Products Australia",
+      dateModified: "2026-12-20",
+      about: { "@id": `${siteUrl}/#organization` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: siteUrl }],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
+  ],
+};
+
 export const metadata: Metadata = {
   title: "Herbalife Distributors Melbourne | Herbalife Products Australia",
   description:
@@ -18,7 +69,26 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <HomePageClient />
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4">
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-gray-900 text-center mb-10">
+            Herbalife Australia FAQs
+          </h2>
+          <div className="space-y-5">
+            {faqs.map((faq) => (
+              <article key={faq.question} className="rounded-xl border border-gray-200 bg-white p-6">
+                <h3 className="font-heading text-xl font-bold text-gray-900 mb-3">{faq.question}</h3>
+                <p className="text-gray-700">{faq.answer}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
       <section className="border-t border-gray-100 bg-white py-10">
         <div className="max-w-5xl mx-auto px-4 text-center">
           <h2 className="font-heading text-2xl md:text-3xl font-bold text-gray-900 mb-3">

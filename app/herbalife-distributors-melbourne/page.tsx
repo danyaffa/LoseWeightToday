@@ -5,7 +5,7 @@ const siteUrl = "https://www.loseweighttoday.com.au";
 const pageUrl = `${siteUrl}/herbalife-distributors-melbourne`;
 
 export const metadata: Metadata = {
-  title: "Herbalife Distributors Melbourne | Jaffa and Dan Leffler",
+  title: "Herbalife Independent Distributors Melbourne | Jaffa and Dan Leffler",
   description:
     "Find Jaffa and Dan Leffler, Herbalife Independent Members, in Melbourne. Based in Caulfield North, providing local assistance plus Australia-wide online ordering.",
   alternates: { canonical: pageUrl },
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_AU",
     url: pageUrl,
-    title: "Herbalife Distributors Melbourne | Jaffa and Dan Leffler",
+    title: "Herbalife Independent Distributors Melbourne | Jaffa and Dan Leffler",
     description:
       "Jaffa and Dan Leffler, Herbalife Independent Members, based in Caulfield North, Melbourne, with local assistance and Australia-wide online ordering.",
   },
@@ -70,7 +70,7 @@ const structuredData = {
       "@type": "WebPage",
       "@id": `${pageUrl}/#webpage`,
       url: pageUrl,
-      name: "Herbalife Distributors Melbourne | Jaffa and Dan Leffler",
+      name: "Herbalife Independent Distributors Melbourne | Jaffa and Dan Leffler",
       dateModified: "2026-10-31",
       about: { "@id": `${siteUrl}/#business` },
     },
@@ -81,7 +81,7 @@ const structuredData = {
         {
           "@type": "ListItem",
           position: 2,
-          name: "Herbalife Distributors Melbourne",
+          name: "Herbalife Independent Distributors Melbourne",
           item: pageUrl,
         },
       ],
@@ -109,7 +109,7 @@ export default function HerbalifeDistributorsMelbournePage() {
         <div className="max-w-5xl mx-auto px-4 py-16 md:py-24 text-center">
           <p className="text-green-100 font-semibold mb-3">Caulfield North · Melbourne · Victoria</p>
           <h1 className="font-heading text-4xl md:text-6xl font-bold leading-tight mb-4">
-            Herbalife Distributors Melbourne
+            Herbalife Independent Distributors Melbourne
           </h1>
           <p className="text-green-200 text-xs mb-6">Last updated: October 31, 2026</p>
           <p className="text-lg md:text-xl text-green-100 max-w-3xl mx-auto mb-8">

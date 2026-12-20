@@ -36,7 +36,7 @@ export default async function BusinessOpportunityPage({
 }) {
   const params = await searchParams;
   const registrationType = params.type === "preferred" || params.type === "member" ? params.type : "";
-  const typeLabel = "Independent Herbalife Member";
+  const typeLabel = "Independent Nutrition Member";
 
   return (
     <>
@@ -49,7 +49,7 @@ export default async function BusinessOpportunityPage({
           <p className="text-orange-100 text-lg max-w-2xl mx-auto">
             {registrationType
               ? `You're one step away from becoming a ${typeLabel}!`
-              : "Become a Wellness & Nutrition Coach with Herbalife"}
+              : "Become a Wellness & Nutrition Coach"}
           </p>
         </div>
       </section>
@@ -89,7 +89,7 @@ export default async function BusinessOpportunityPage({
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="font-heading text-3xl font-bold text-gray-900 mb-4">
-              Why Become a Herbalife Member?
+              Why Become a Member?
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -134,7 +134,7 @@ export default async function BusinessOpportunityPage({
               Registration Form
             </h2>
             <p className="text-green-100 text-lg">
-              Become an Independent Herbalife Member
+              Become an Independent Nutrition Member
             </p>
           </div>
         </div>
@@ -148,7 +148,7 @@ export default async function BusinessOpportunityPage({
           <div className="bg-white rounded-2xl p-8 md:p-12 shadow-sm border border-gray-100">
             <div className="max-w-3xl mx-auto text-center">
               <h2 className="font-heading text-3xl font-bold text-gray-900 mb-4">
-                Herbalife Member Starter Pack
+                Member Starter Pack
               </h2>
               <p className="text-gray-600 text-lg mb-6">
                 Your membership pack includes a protein shake canister, shaker, spoon, and digital product catalogues
@@ -156,7 +156,7 @@ export default async function BusinessOpportunityPage({
               </p>
               <Image
                 src="/Member-Pack.png"
-                alt="Herbalife Member Starter Pack"
+                alt="Member Starter Pack"
                 width={991}
                 height={571}
                 className="mx-auto rounded-xl max-w-full h-auto"

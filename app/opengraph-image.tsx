@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Lose Weight Today – Jaffa and Dan Leffler, Herbalife Independent Members, Melbourne";
+export const alt = "Lose Weight Today – Jaffa and Dan Leffler, Independent Nutrition Members, Melbourne";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

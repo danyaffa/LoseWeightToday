@@ -25,7 +25,7 @@ export const defaultFaqs: Faq[] = [
 ];
 
 export function ShopCta({
-  ctaLabel = "Shop Herbalife Products",
+  ctaLabel = "Shop Nutrition Products",
   trackingLabel,
   variant = "solid",
 }: {

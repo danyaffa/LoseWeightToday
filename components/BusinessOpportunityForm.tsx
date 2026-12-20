@@ -12,7 +12,7 @@ export default function BusinessOpportunityForm({ registrationType }: { registra
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
-  const getTypeLabel = () => "Independent Herbalife Member";
+  const getTypeLabel = () => "Independent Nutrition Member";
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -96,7 +96,7 @@ export default function BusinessOpportunityForm({ registrationType }: { registra
                   registrationType === "preferred"
                     ? "I'd like to become a Preferred Customer and enjoy 25% discounts..."
                     : registrationType === "member"
-                    ? "I'm interested in becoming an Independent Herbalife Member..."
+                    ? "I'm interested in becoming an Independent Nutrition Member..."
                     : "Tell us about your wellness goals or questions..."
                 }
                 rows={5}

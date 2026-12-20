@@ -148,7 +148,7 @@ export default function HerbalifeDistributorsMelbournePage() {
               Australia can use the official Herbalife online shop linked from this website.
             </p>
             <Link href="/" className="text-herbalife-green font-semibold hover:underline">
-              View Herbalife product categories →
+              View nutrition product categories →
             </Link>
           </div>
 

@@ -59,7 +59,11 @@ export function buildOwnerReportEmail(params: {
               `<code>${escapeHtml(f.pageOrQuery)}</code><br/>` +
               `<em>Evidence:</em> ${escapeHtml(f.evidence)}<br/>` +
               `<em>Hypothesis:</em> ${escapeHtml(f.hypothesis)}<br/>` +
-              `<em>Recommended Action:</em> ${escapeHtml(f.recommendedAction)}</li>`
+              `<em>Recommended Action:</em> ${escapeHtml(f.recommendedAction)}` +
+              (f.complianceNote
+                ? `<br/><em style="color:#9b2c2c;">Compliance:</em> <span style="color:#9b2c2c;">${escapeHtml(f.complianceNote)}</span>`
+                : '') +
+              '</li>'
           )
           .join('')}</ol>`;
 

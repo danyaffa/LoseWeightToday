@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer';
+import { SeoScoutIntegrityStatus } from './integrityCheck';
 import { ProviderSnapshot, RunRecord, SeoFinding, SeoScoutConfig } from './types';
 
 function escapeHtml(value: unknown): string {
@@ -12,8 +13,12 @@ export function buildOwnerReportEmail(params: {
   run: RunRecord;
   snapshots: ProviderSnapshot[];
   findings: SeoFinding[];
+  integrityStatus: SeoScoutIntegrityStatus;
 }): { subject: string; text: string; html: string } {
   const modeLabel = params.run.isWeeklyDigest ? 'Weekly Digest' : 'Daily Brief';
+  const integrityLine = params.integrityStatus.verified
+    ? `Scout Verified ✓ (rule self-check passed, ${new Date(params.integrityStatus.checkedAt).toLocaleDateString()})`
+    : `Scout needs attention — rule self-check found ${params.integrityStatus.issues.length} issue(s): ${params.integrityStatus.issues.join('; ')}`;
   const subject = `[Lose Weight Today SEO Scout] ${modeLabel} (${params.run.localDate}) — ${params.run.status.toUpperCase()} — ${params.findings.length} findings (${params.run.criticalCount} critical)`;
 
   const sourceLines = params.snapshots.map(
@@ -37,6 +42,7 @@ export function buildOwnerReportEmail(params: {
     `Lose Weight Today — Autonomous SEO Scout (${modeLabel})`,
     `Melbourne Date: ${params.run.localDate} | Run ID: ${params.run.runId}`,
     `Commit: ${params.run.commitSha} | Mode: Read-Only Advisory (No auto-publishing)`,
+    integrityLine,
     '',
     'DATA SOURCE COVERAGE & FRESHNESS:',
     ...sourceLines,
@@ -72,6 +78,9 @@ export function buildOwnerReportEmail(params: {
       <h2 style="color:#1b365d;margin-bottom:4px;">Lose Weight Today — SEO Scout ${modeLabel}</h2>
       <p style="color:#4a5568;font-size:13px;margin-top:0;">
         Melbourne Date: <strong>${params.run.localDate}</strong> | Run ID: <code>${params.run.runId}</code>
+      </p>
+      <p style="display:inline-block;border:1px solid ${params.integrityStatus.verified ? '#16a34a' : '#dc2626'};background:${params.integrityStatus.verified ? '#f0fdf4' : '#fef2f2'};color:${params.integrityStatus.verified ? '#166534' : '#991b1b'};border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;">
+        ${escapeHtml(integrityLine)}
       </p>
       <h3>Data Source Coverage</h3>
       <ul>${params.snapshots

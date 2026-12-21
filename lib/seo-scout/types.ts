@@ -111,4 +111,6 @@ export interface RunRecord {
   configVersion: string;
   commitSha: string;
   deliveryStatus?: 'sent' | 'skipped' | 'failed';
+  integrityVerified?: boolean;
+  integrityIssues?: string[];
 }

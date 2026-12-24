@@ -4,7 +4,7 @@ import { TrackPhoneLink, TrackSocialLink, TrackBecomeMemberLink } from "@/compon
 export const metadata: Metadata = {
   title: "Contact Us – Start Your Weight-Loss Journey Today",
   description:
-    "Contact Jaffa and Dan Leffler, Independent Nutrition Members, in Caulfield North, Melbourne. Walk-in 7 days 9am-8pm. Call 0478 965 828.",
+    "Contact Jaffa and Dan Leffler, Independent Nutrition Members, in Caulfield North, Melbourne. Australia-wide support. Call 0478 965 828.",
   alternates: { canonical: "https://www.loseweighttoday.com.au/contact" },
   openGraph: {
     title: "Contact Us – Start Your Weight-Loss Journey Today",
@@ -21,7 +21,7 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto px-4 text-center">
           <h1 className="font-heading text-4xl md:text-5xl font-bold mb-4">Contact Us</h1>
           <p className="text-green-100 text-lg max-w-2xl mx-auto">
-            Start your weight-loss journey today
+            Based in Caulfield North, Melbourne, we serve customers across northern, southern, eastern and western Victoria. We also offer online ordering and personal support Australia-wide.
           </p>
         </div>
       </section>

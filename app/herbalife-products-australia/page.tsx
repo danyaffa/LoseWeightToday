@@ -7,12 +7,12 @@ import { buildLandingSchema, LANDING_PAGE_LINKS } from "@/lib/landingSchema";
 const pageUrl = "https://www.loseweighttoday.com.au/herbalife-products-australia";
 
 export const metadata: Metadata = {
-  title: { absolute: "Herbalife Independent Distributors - Products, Prices & Catalogue" },
+  title: "Herbalife Australia Product List",
   description:
     "Buy Herbalife products in Australia with Jaffa and Dan Leffler, Herbalife Independent Members in Melbourne. Browse shakes, protein, vitamins and supplements.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Herbalife Independent Distributors - Products, Prices & Catalogue",
+    title: "Herbalife Australia Product List",
     description:
       "Buy Herbalife products in Australia with Jaffa and Dan Leffler, Herbalife Independent Members in Melbourne.",
     url: pageUrl,
@@ -32,8 +32,8 @@ const categories = [
 
 const structuredData = buildLandingSchema({
   path: "/herbalife-products-australia",
-  pageName: "Herbalife Independent Distributors - Products, Prices & Catalogue",
-  breadcrumbLabel: "Herbalife Independent Distributors - Products, Prices & Catalogue",
+  pageName: "Herbalife Australia Product List",
+  breadcrumbLabel: "Nutrition Products Australia",
   faqs: defaultFaqs,
 });
 
@@ -42,8 +42,8 @@ export default function HerbalifeProductsAustraliaPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <ShopLandingPage
-        breadcrumbLabel="Herbalife Independent Distributors - Products, Prices & Catalogue"
-        h1="Herbalife Independent Distributors - Products, Prices & Catalogue"
+        breadcrumbLabel="Nutrition Products Australia"
+        h1="Nutrition Products Australia"
         intro="Looking to buy Herbalife products in Australia? Lose Weight Today is operated by Jaffa and Dan Leffler, Herbalife Independent Members based in Melbourne. We help customers across Australia explore Herbalife shakes, protein products, vitamins, supplements and weight-management products through the official GoHerbalife platform."
         trackingPrefix="herbalife_products_australia"
       >

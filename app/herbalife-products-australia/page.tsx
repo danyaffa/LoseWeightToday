@@ -32,8 +32,8 @@ const categories = [
 
 const structuredData = buildLandingSchema({
   path: "/herbalife-products-australia",
-  pageName: "Herbalife Australia Product List",
-  breadcrumbLabel: "Nutrition Products Australia",
+  pageName: "Herbalife Independent Distributors - Products, Prices & Catalogue",
+  breadcrumbLabel: "Herbalife Independent Distributors - Products, Prices & Catalogue",
   faqs: defaultFaqs,
 });
 
@@ -42,8 +42,8 @@ export default function HerbalifeProductsAustraliaPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <ShopLandingPage
-        breadcrumbLabel="Nutrition Products Australia"
-        h1="Nutrition Products Australia"
+        breadcrumbLabel="Herbalife Independent Distributors - Products, Prices & Catalogue"
+        h1="Herbalife Independent Distributors - Products, Prices & Catalogue"
         intro="Looking to buy Herbalife products in Australia? Lose Weight Today is operated by Jaffa and Dan Leffler, Herbalife Independent Members based in Melbourne. We help customers across Australia explore Herbalife shakes, protein products, vitamins, supplements and weight-management products through the official GoHerbalife platform."
         trackingPrefix="herbalife_products_australia"
       >

@@ -7,14 +7,14 @@ import { buildLandingSchema, LANDING_PAGE_LINKS } from "@/lib/landingSchema";
 const pageUrl = "https://www.loseweighttoday.com.au/herbalife-products-australia";
 
 export const metadata: Metadata = {
-  title: "Nutrition Products Australia | Shop Shakes, Protein & Vitamins",
+  title: "Herbalife Australia Product List",
   description:
-    "Buy nutrition products in Australia with Jaffa and Dan Leffler, Independent Nutrition Members in Melbourne. Browse shakes, protein, vitamins and supplements.",
+    "Buy Herbalife products in Australia with Jaffa and Dan Leffler, Herbalife Independent Members in Melbourne. Browse shakes, protein, vitamins and supplements.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Nutrition Products Australia | Shop Shakes, Protein & Vitamins",
+    title: "Herbalife Australia Product List",
     description:
-      "Buy nutrition products in Australia with Jaffa and Dan Leffler, Independent Nutrition Members in Melbourne.",
+      "Buy Herbalife products in Australia with Jaffa and Dan Leffler, Herbalife Independent Members in Melbourne.",
     url: pageUrl,
   },
 };
@@ -32,7 +32,7 @@ const categories = [
 
 const structuredData = buildLandingSchema({
   path: "/herbalife-products-australia",
-  pageName: "Nutrition Products Australia | Shop Shakes, Protein & Vitamins",
+  pageName: "Herbalife Australia Product List",
   breadcrumbLabel: "Nutrition Products Australia",
   faqs: defaultFaqs,
 });
@@ -60,7 +60,7 @@ export default function HerbalifeProductsAustraliaPage() {
 
         <section className="py-6 bg-white text-center">
           <h2 className="font-heading text-3xl md:text-4xl font-extrabold text-herbalife-green">
-            Nutrition Product List Australia
+            Herbalife Australia Product List
           </h2>
         </section>
 

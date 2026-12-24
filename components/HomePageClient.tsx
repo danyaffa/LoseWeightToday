@@ -112,7 +112,7 @@ export default function HomePageClient() {
 
       <section className="py-6 bg-white text-center">
         <h2 className="font-heading text-3xl md:text-4xl font-extrabold text-herbalife-green">
-          Nutrition Product List Australia
+          Herbalife Australia Product List
         </h2>
       </section>
 

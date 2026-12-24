@@ -98,6 +98,12 @@ export default function HomePageClient() {
         </div>
       </section>
 
+      <section className="py-6 bg-white text-center">
+        <h2 className="font-heading text-3xl md:text-4xl font-extrabold text-herbalife-green">
+          Herbalife Australia Product List
+        </h2>
+      </section>
+
       {/* Tap to Call Banner */}
       <section className="py-10 bg-white">
         <div className="max-w-2xl mx-auto px-4">
@@ -108,12 +114,6 @@ export default function HomePageClient() {
             <span className="font-heading text-3xl md:text-4xl font-extrabold text-gray-900">Tap to Call Now</span>
           </TrackedPhoneLink>
         </div>
-      </section>
-
-      <section className="py-6 bg-white text-center">
-        <h2 className="font-heading text-3xl md:text-4xl font-extrabold text-herbalife-green">
-          Herbalife Australia Product List
-        </h2>
       </section>
 
       {/* Protein Nutrition Section */}

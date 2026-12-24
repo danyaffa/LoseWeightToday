@@ -47,6 +47,12 @@ export default function HerbalifeProductsAustraliaPage() {
         intro="Looking to buy Herbalife products in Australia? Lose Weight Today is operated by Jaffa and Dan Leffler, Herbalife Independent Members based in Melbourne. We help customers across Australia explore Herbalife shakes, protein products, vitamins, supplements and weight-management products through the official GoHerbalife platform."
         trackingPrefix="herbalife_products_australia"
       >
+        <section className="py-6 bg-white text-center">
+          <h2 className="font-heading text-3xl md:text-4xl font-extrabold text-herbalife-green">
+            Herbalife Australia Product List
+          </h2>
+        </section>
+
         <section className="py-10 bg-white">
           <div className="max-w-2xl mx-auto px-4">
             <TrackedPhoneLink className="flex items-center justify-center gap-4 border-2 border-gray-200 rounded-2xl py-6 px-8 hover:border-herbalife-green hover:shadow-md transition-all">
@@ -56,12 +62,6 @@ export default function HerbalifeProductsAustraliaPage() {
               <span className="font-heading text-3xl md:text-4xl font-extrabold text-gray-900">Tap to Call Now</span>
             </TrackedPhoneLink>
           </div>
-        </section>
-
-        <section className="py-6 bg-white text-center">
-          <h2 className="font-heading text-3xl md:text-4xl font-extrabold text-herbalife-green">
-            Herbalife Australia Product List
-          </h2>
         </section>
 
         <section className="py-14 bg-gray-50">

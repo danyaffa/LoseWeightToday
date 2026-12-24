@@ -7,12 +7,12 @@ import { buildLandingSchema, LANDING_PAGE_LINKS } from "@/lib/landingSchema";
 const pageUrl = "https://www.loseweighttoday.com.au/herbalife-products-australia";
 
 export const metadata: Metadata = {
-  title: "Herbalife Australia Product List",
+  title: { absolute: "Herbalife Independent Distributors - Products, Prices & Catalogue" },
   description:
     "Buy Herbalife products in Australia with Jaffa and Dan Leffler, Herbalife Independent Members in Melbourne. Browse shakes, protein, vitamins and supplements.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Herbalife Australia Product List",
+    title: "Herbalife Independent Distributors - Products, Prices & Catalogue",
     description:
       "Buy Herbalife products in Australia with Jaffa and Dan Leffler, Herbalife Independent Members in Melbourne.",
     url: pageUrl,

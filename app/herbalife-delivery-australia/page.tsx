@@ -5,21 +5,21 @@ import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/l
 const pageUrl = `${siteUrl}/herbalife-delivery-australia`;
 
 export const metadata: Metadata = {
-  title: "Nutrition Product Delivery Australia | Order Online",
+  title: "Herbalife Price List & Delivery Australia | Order Online",
   description:
-    "Information about ordering nutrition products online for delivery across Australia through GoHerbalife, with support from Melbourne Independent Nutrition Members.",
+    "Herbalife products price list and information about ordering online for delivery across Australia through GoHerbalife, with support from Melbourne Herbalife Independent Members.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Nutrition Product Delivery Australia | Order Online | Lose Weight Today",
+    title: "Herbalife Price List & Delivery Australia | Order Online | Lose Weight Today",
     description:
-      "Information about ordering nutrition products online for delivery across Australia through GoHerbalife.",
+      "Herbalife products price list and information about ordering online for delivery across Australia through GoHerbalife.",
     url: pageUrl,
   },
 };
 
 const structuredData = buildLandingSchema({
   path: "/herbalife-delivery-australia",
-  pageName: "Nutrition Product Delivery Australia | Order Online | Lose Weight Today",
+  pageName: "Herbalife Price List & Delivery Australia | Order Online | Lose Weight Today",
   breadcrumbLabel: "Nutrition Product Delivery Australia",
   faqs: defaultFaqs,
   parentCrumb: HUB_PARENT,

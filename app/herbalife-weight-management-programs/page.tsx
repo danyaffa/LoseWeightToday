@@ -5,21 +5,21 @@ import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/l
 const pageUrl = `${siteUrl}/herbalife-weight-management-programs`;
 
 export const metadata: Metadata = {
-  title: "Weight Management Programs Australia",
+  title: "Herbalife Weight Management Programs Price List Australia",
   description:
-    "Explore weight-management programs available in Australia with Independent Nutrition Members in Melbourne. Learn how programs work and order through GoHerbalife.",
+    "Herbalife weight-management programs price list for Australia with Herbalife Independent Members in Melbourne. Learn how programs work and order through GoHerbalife.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Weight Management Programs Australia | Lose Weight Today",
+    title: "Herbalife Weight Management Programs Price List Australia | Lose Weight Today",
     description:
-      "Explore weight-management programs available in Australia with Independent Nutrition Members in Melbourne.",
+      "Herbalife weight-management programs price list for Australia with Herbalife Independent Members in Melbourne.",
     url: pageUrl,
   },
 };
 
 const structuredData = buildLandingSchema({
   path: "/herbalife-weight-management-programs",
-  pageName: "Weight Management Programs Australia | Lose Weight Today",
+  pageName: "Herbalife Weight Management Programs Price List Australia | Lose Weight Today",
   breadcrumbLabel: "Weight Management Programs Australia",
   faqs: defaultFaqs,
   parentCrumb: HUB_PARENT,

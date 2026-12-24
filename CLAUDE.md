@@ -29,4 +29,18 @@ URL slugs (e.g. `/herbalife-products-australia`) were deliberately left unchange
 
 ### Exception the owner explicitly chose (Dec 2026)
 
-On `/herbalife-products-australia` and the homepage's "Tap to Call Now" section only, the owner was shown this rule and the exact risk twice (once in chat, once via an explicit yes/no question) and chose anyway to set the page `<title>`/`og:title`/JSON-LD `pageName` to **"Herbalife Australia Product List"**, plus a matching bold on-page heading, to copy a competitor's ranking organic search-result title. This is a deliberate, informed owner decision to accept the compliance risk on these two specific pages — not an oversight. Don't "fix" it back to the compliant generic wording without the owner raising it again. The rest of the site (all other titles/H1s/meta tags) stays compliant as described above.
+The owner was shown this rule and the exact risk twice (once in chat, once via an explicit yes/no question) and chose anyway to use "Herbalife ... Price List Australia"-style page `<title>`/`og:title`/JSON-LD `pageName` wording, to copy a competitor's ranking organic search-result title, then asked for it to be applied across every product/shop page's titles and meta descriptions, not just one. This is a deliberate, informed owner decision to accept the compliance risk — not an oversight.
+
+Applied to the `<title>`, `og:title`, meta/`og:description`, and JSON-LD `pageName` of:
+- `/herbalife-products-australia` → "Herbalife Australia Product List"
+- `/herbalife-formula-1-shakes-australia` → "Herbalife Formula 1 Shakes Price List Australia"
+- `/protein-powder-australia` → "Herbalife Protein Powder Price List Australia"
+- `/vitamins-and-supplements-australia` → "Herbalife Vitamins & Supplements Price List Australia"
+- `/herbalife-weight-management-programs` → "Herbalife Weight Management Programs Price List Australia"
+- `/herbalife-sports-nutrition` → "Herbalife Sports Nutrition Price List Australia"
+- `/current-offers` → "Herbalife Current Offers Price List Australia"
+- `/herbalife-delivery-australia` → "Herbalife Price List & Delivery Australia"
+- The homepage and the hub page both also got a bold on-page "Herbalife Australia Product List" heading next to a "Tap to Call Now" click-to-call banner.
+- `llms.txt`'s "Key pages" labels were updated to match.
+
+Don't "fix" any of this back to compliant generic wording without the owner raising it again. The actual visible H1/breadcrumb text on these pages (e.g. "Nutrition Products Australia") was left as the compliant version — only the title tag, meta description, and the one new bold heading per page changed. `/wellness-evaluation`, `/herbalife-distributors-melbourne`, and every other non-shop page were left untouched and stay fully compliant.

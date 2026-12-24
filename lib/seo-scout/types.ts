@@ -9,7 +9,8 @@ export type FindingCategory =
   | 'cannibalization'
   | 'performance'
   | 'official-update'
-  | 'competitor-gap';
+  | 'competitor-gap'
+  | 'compliance-restricted';
 
 export interface SeoScoutConfig {
   enabled: boolean;
@@ -110,4 +111,6 @@ export interface RunRecord {
   configVersion: string;
   commitSha: string;
   deliveryStatus?: 'sent' | 'skipped' | 'failed';
+  integrityVerified?: boolean;
+  integrityIssues?: string[];
 }

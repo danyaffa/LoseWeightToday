@@ -7,6 +7,7 @@ import { getMelbourneDateContext, loadSeoScoutConfig } from './config';
 import { crawlOwnedSite } from './crawler';
 import { fetchGoogleSearchConsoleSnapshot } from './google';
 import { fetchPageSpeedSnapshot } from './performance';
+import { runSeoScoutIntegrityCheck } from './integrityCheck';
 import { buildOwnerReportEmail, deliverOwnerReport } from './report';
 import { fetchOfficialSearchUpdates } from './search-updates';
 import { sanitizeErrorCode } from './security';
@@ -106,7 +107,11 @@ export async function executeSeoScoutRun(): Promise<RunRecord> {
       commitSha: config.commitSha,
     };
 
-    const emailPayload = buildOwnerReportEmail({ run: runRecord, snapshots, findings });
+    const integrityStatus = runSeoScoutIntegrityCheck();
+    runRecord.integrityVerified = integrityStatus.verified;
+    runRecord.integrityIssues = integrityStatus.issues;
+
+    const emailPayload = buildOwnerReportEmail({ run: runRecord, snapshots, findings, integrityStatus });
     runRecord.deliveryStatus = await deliverOwnerReport(config, emailPayload);
 
     await storage.persistRunArtifacts({ run: runRecord, snapshots, findings });

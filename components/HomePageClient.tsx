@@ -112,6 +112,7 @@ export default function HomePageClient() {
               <span className="font-heading text-3xl md:text-4xl font-extrabold text-gray-900">Tap to Call Now</span>
             </span>
           </TrackedPhoneLink>
+          <p className="text-sm text-gray-500 text-center mt-3">On mobile, tap to call. On a computer, dial 0478 965 828.</p>
         </div>
       </section>
 

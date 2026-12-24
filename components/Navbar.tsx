@@ -41,6 +41,7 @@ export default function Navbar() {
           </svg>
           Tap to Call Now
         </a>
+        <p className="text-xs text-green-100 mt-1">On mobile, tap to call. On a computer, dial 0478 965 828.</p>
       </div>
 
       <nav className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">

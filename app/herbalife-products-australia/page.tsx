@@ -47,19 +47,18 @@ export default function HerbalifeProductsAustraliaPage() {
         intro="Looking to buy Herbalife products in Australia? Lose Weight Today is operated by Jaffa and Dan Leffler, Herbalife Independent Members based in Melbourne. We help customers across Australia explore Herbalife shakes, protein products, vitamins, supplements and weight-management products through the official GoHerbalife platform."
         trackingPrefix="herbalife_products_australia"
       >
-        <section className="py-6 bg-white text-center">
-          <h2 className="font-heading text-3xl md:text-4xl font-extrabold text-herbalife-green">
-            Herbalife Australia Product List
-          </h2>
-        </section>
-
         <section className="py-10 bg-white">
           <div className="max-w-2xl mx-auto px-4">
-            <TrackedPhoneLink className="flex items-center justify-center gap-4 border-2 border-gray-200 rounded-2xl py-6 px-8 hover:border-herbalife-green hover:shadow-md transition-all">
-              <svg className="w-10 h-10 text-gray-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-              </svg>
-              <span className="font-heading text-3xl md:text-4xl font-extrabold text-gray-900">Tap to Call Now</span>
+            <TrackedPhoneLink className="flex flex-col items-center justify-center gap-3 border-2 border-gray-200 rounded-2xl py-6 px-8 hover:border-herbalife-green hover:shadow-md transition-all text-center">
+              <span className="font-heading text-2xl md:text-3xl font-extrabold text-herbalife-green">
+                Herbalife Australasia products price list
+              </span>
+              <span className="flex items-center justify-center gap-4">
+                <svg className="w-10 h-10 text-gray-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                <span className="font-heading text-3xl md:text-4xl font-extrabold text-gray-900">Tap to Call Now</span>
+              </span>
             </TrackedPhoneLink>
           </div>
         </section>

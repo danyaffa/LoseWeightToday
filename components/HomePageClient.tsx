@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { TrackedPhoneLink } from "@/components/TrackedLink";
 import { trackCTAClick, trackProductClick, trackExternalLink, trackPhoneClick } from "@/lib/gtag";
 
 const productCategories = [
@@ -95,6 +96,24 @@ export default function HomePageClient() {
             </a>
           </div>
         </div>
+      </section>
+
+      {/* Tap to Call Banner */}
+      <section className="py-10 bg-white">
+        <div className="max-w-2xl mx-auto px-4">
+          <TrackedPhoneLink className="flex items-center justify-center gap-4 border-2 border-gray-200 rounded-2xl py-6 px-8 hover:border-herbalife-green hover:shadow-md transition-all">
+            <svg className="w-10 h-10 text-gray-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            <span className="font-heading text-3xl md:text-4xl font-extrabold text-gray-900">Tap to Call Now</span>
+          </TrackedPhoneLink>
+        </div>
+      </section>
+
+      <section className="py-6 bg-white text-center">
+        <h2 className="font-heading text-3xl md:text-4xl font-extrabold text-herbalife-green">
+          Nutrition Product List Australia
+        </h2>
       </section>
 
       {/* Protein Nutrition Section */}

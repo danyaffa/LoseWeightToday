@@ -29,6 +29,18 @@ const faqs = [
       "You can order Herbalife products online through the official Herbalife store linked from this website, with Australia-wide delivery, or contact Jaffa and Dan Leffler directly for local assistance in Melbourne.",
   },
   {
+    question: "Where can I check the current Australian product price list?",
+    answer:
+      "Choose Shop Products to open the Australian catalogue. Select the product, flavour and pack size you want, then sign in for full pricing. If you need help finding an item, call Jaffa or Dan on 0478 965 828.",
+    helpLink: { href: "/#products", label: "Browse nutrition products by category" },
+  },
+  {
+    question: "Can I order in person in Melbourne?",
+    answer:
+      "Yes. Visit Jaffa and Dan at 23 Salisbury Street, Caulfield North, VIC 3161, between 9 am and 8 pm any day of the week. You can also order online for delivery across Australia.",
+    helpLink: { href: "/contact", label: "Get directions and contact details" },
+  },
+  {
     question: "What Herbalife products are most popular in Australia?",
     answer:
       "Formula 1 shakes, protein powders and the Quickstart weight-management program are among the most popular Herbalife products ordered by customers across Australia.",
@@ -43,7 +55,7 @@ const structuredData = {
       "@id": `${siteUrl}/#webpage`,
       url: siteUrl,
       name: "Lose Weight Today – Healthy Nutrition & Weight Management | Melbourne",
-      dateModified: "2026-12-20",
+      dateModified: "2026-12-26",
       about: { "@id": `${siteUrl}/#organization` },
     },
     {
@@ -85,13 +97,18 @@ export default function HomePage() {
       <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4">
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-gray-900 text-center mb-10">
-            Nutrition Products Australia FAQs
+            Ordering nutrition products in Australia
           </h2>
           <div className="space-y-5">
             {faqs.map((faq) => (
               <article key={faq.question} className="rounded-xl border border-gray-200 bg-white p-6">
                 <h3 className="font-heading text-xl font-bold text-gray-900 mb-3">{faq.question}</h3>
                 <p className="text-gray-700">{faq.answer}</p>
+                {faq.helpLink && (
+                  <Link href={faq.helpLink.href} className="mt-3 inline-block font-semibold text-blue-800 underline underline-offset-4">
+                    {faq.helpLink.label}
+                  </Link>
+                )}
                 {faq.showOrderingLinks && (
                   <ul className="mt-4 space-y-1 font-semibold text-blue-800">
                     <li>

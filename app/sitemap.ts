@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const landingPagesLastModified = LANDING_PAGES_LAST_UPDATED_ISO;
 
   return [
-    { url: baseUrl, lastModified: "2026-10-31", changeFrequency: "weekly", priority: 1.0 },
+    { url: baseUrl, lastModified: "2026-12-26", changeFrequency: "weekly", priority: 1.0 },
     { url: `${baseUrl}/herbalife-distributors-melbourne`, lastModified: "2026-10-31", changeFrequency: "monthly", priority: 0.95 },
     { url: `${baseUrl}/before-and-after-results`, lastModified: "2026-10-31", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/business-opportunity`, lastModified: "2026-10-31", changeFrequency: "monthly", priority: 0.7 },

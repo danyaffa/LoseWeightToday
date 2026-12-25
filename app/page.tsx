@@ -97,6 +97,11 @@ export default function HomePage() {
                         Login to View Products &amp; Pricing
                       </Link>
                     </li>
+                    <li>
+                      <Link href="/contact" className="inline-block py-2 underline underline-offset-4 hover:text-blue-950">
+                        Independent Nutrition Members Melbourne | Nutrition Products Australia
+                      </Link>
+                    </li>
                   </ul>
                 )}
               </article>

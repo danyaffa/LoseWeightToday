@@ -103,7 +103,8 @@ export default function HomePageClient() {
         <div className="max-w-2xl mx-auto px-4">
           <TrackedPhoneLink className="flex flex-col items-center justify-center gap-3 border-2 border-gray-200 rounded-2xl py-6 px-8 hover:border-herbalife-green hover:shadow-md transition-all text-center">
             <span className="font-heading text-2xl md:text-3xl font-extrabold text-herbalife-green">
-              Herbalife Australasia products price list
+              <span className="block">Australia products price list</span>{" "}
+              <span className="block">Herbalife Independent Distributor – Price List</span>
             </span>
             <span className="flex items-center justify-center gap-4">
               <svg className="w-10 h-10 text-gray-800 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">

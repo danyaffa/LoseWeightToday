@@ -39,7 +39,7 @@ export default function ProductsPriceListPage() {
         trackingLabel="products_price_list_catalogue"
         className="mt-6 inline-block max-w-full rounded-lg bg-green-800 px-6 py-4 text-center font-bold text-white hover:bg-green-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
       >
-        View Products &amp; Pricing – Login or Register
+        View Products &amp; Pricing
       </TrackedExternalLink>
       <p className="mt-5 text-sm text-gray-600">
         GoHerbalife handles registration, pricing and checkout. You do not need to enter your login details on this website.

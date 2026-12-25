@@ -21,7 +21,7 @@ export default function Footer() {
         <div>
           <h2 className="font-heading font-bold text-lg mb-4">Quick Links</h2>
           <ul className="space-y-2 text-sm">
-            <li><Link href="/herbalife-products-australia" className="text-gray-300 hover:text-herbalife-green transition-colors">Nutrition Products Australia</Link></li>
+            <li><Link href="/#products" className="text-gray-300 hover:text-herbalife-green transition-colors">Nutrition Products Australia</Link></li>
             <li><Link href="/wellness-evaluation" className="text-gray-300 hover:text-herbalife-green transition-colors">Free Wellness Evaluation</Link></li>
             <li><Link href="/925764824480" className="text-gray-300 hover:text-herbalife-green transition-colors">Q&amp;A</Link></li>
             <li><Link href="/before-and-after-results" className="text-gray-300 hover:text-herbalife-green transition-colors">Before and After Results</Link></li>

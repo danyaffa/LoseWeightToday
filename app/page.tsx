@@ -34,7 +34,7 @@ const structuredData = {
       "@type": "WebPage",
       "@id": `${siteUrl}/#webpage`,
       url: siteUrl,
-      name: "Independent Nutrition Members Melbourne | Nutrition Products Australia",
+      name: "Lose Weight Today – Healthy Nutrition & Weight Management | Melbourne",
       dateModified: "2026-12-20",
       about: { "@id": `${siteUrl}/#organization` },
     },
@@ -54,12 +54,12 @@ const structuredData = {
 };
 
 export const metadata: Metadata = {
-  title: "Independent Nutrition Members Melbourne | Nutrition Products Australia",
+  title: { absolute: "Lose Weight Today – Healthy Nutrition & Weight Management | Melbourne" },
   description:
     "Jaffa and Dan Leffler, Independent Nutrition Members in Melbourne. Contact them in Caulfield North, browse nutrition products and order online Australia-wide.",
   alternates: { canonical: "https://www.loseweighttoday.com.au" },
   openGraph: {
-    title: "Independent Nutrition Members Melbourne | Lose Weight Today",
+    title: "Lose Weight Today – Healthy Nutrition & Weight Management | Melbourne",
     description:
       "Jaffa and Dan Leffler, Independent Nutrition Members, based in Caulfield North, Melbourne, with local assistance and Australia-wide online ordering.",
     url: "https://www.loseweighttoday.com.au",

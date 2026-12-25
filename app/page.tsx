@@ -17,6 +17,7 @@ const faqs = [
   },
   {
     question: "How do I buy Herbalife products in Australia?",
+    showOrderingLinks: true,
     answer:
       "You can order Herbalife products online through the official Herbalife store linked from this website, with Australia-wide delivery, or contact Jaffa and Dan Leffler directly for local assistance in Melbourne.",
   },
@@ -84,6 +85,20 @@ export default function HomePage() {
               <article key={faq.question} className="rounded-xl border border-gray-200 bg-white p-6">
                 <h3 className="font-heading text-xl font-bold text-gray-900 mb-3">{faq.question}</h3>
                 <p className="text-gray-700">{faq.answer}</p>
+                {faq.showOrderingLinks && (
+                  <ul className="mt-4 space-y-1 font-semibold text-blue-800">
+                    <li>
+                      <Link href="/about" className="inline-block py-2 underline underline-offset-4 hover:text-blue-950">
+                        Herbalife Independent Distributor - Jaffa
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/products-price-list" className="inline-block py-2 underline underline-offset-4 hover:text-blue-950">
+                        Login to View Products &amp; Pricing
+                      </Link>
+                    </li>
+                  </ul>
+                )}
               </article>
             ))}
           </div>

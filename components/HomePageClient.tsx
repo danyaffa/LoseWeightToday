@@ -113,6 +113,12 @@ export default function HomePageClient() {
               <span className="font-heading text-3xl md:text-4xl font-extrabold text-gray-900">Tap to Call Now</span>
             </span>
           </TrackedPhoneLink>
+          <p className="mt-3 text-center text-lg font-semibold text-gray-900">
+            For Herbalife Price List{" "}
+            <a className="text-green-800 underline underline-offset-4" href="https://weight-loss-shakes.goherbalife.com/Account/Register/Index/en-AU?returnUrl=https://weight-loss-shakes.goherbalife.com/Catalog/Home/Index/en-AU">Register</a>
+            {" "}or{" "}
+            <TrackedPhoneLink className="text-green-800 underline underline-offset-4">Call</TrackedPhoneLink>
+          </p>
           <p className="text-sm text-gray-500 text-center mt-3">On mobile, tap to call. On a computer, dial 0478 965 828.</p>
         </div>
       </section>

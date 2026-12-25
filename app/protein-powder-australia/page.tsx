@@ -5,21 +5,19 @@ import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/l
 const pageUrl = `${siteUrl}/protein-powder-australia`;
 
 export const metadata: Metadata = {
-  title: "Herbalife Protein Powder Price List Australia",
-  description:
-    "Herbalife protein powder and protein shakes price list for Australia, for everyday nutrition, training and active lifestyles.",
+  title: "Protein Powder & Protein Shakes Australia",
+  description: "Compare protein powders and shakes with help from Jaffa and Dan in Melbourne. Find the Australian catalogue and ordering information.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Herbalife Protein Powder Price List Australia",
-    description:
-      "Herbalife protein powder and protein shakes price list for Australia, for everyday nutrition, training and active lifestyles.",
+    title: "Protein Powder & Protein Shakes Australia",
+    description: "Compare protein powders and shakes with help from Jaffa and Dan in Melbourne. Find the Australian catalogue and ordering information.",
     url: pageUrl,
   },
 };
 
 const structuredData = buildLandingSchema({
   path: "/protein-powder-australia",
-  pageName: "Herbalife Protein Powder Price List Australia",
+  pageName: "Protein Powder & Protein Shakes Australia",
   breadcrumbLabel: "Protein Powder & Protein Shakes Australia",
   faqs: defaultFaqs,
   parentCrumb: HUB_PARENT,

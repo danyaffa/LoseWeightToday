@@ -5,21 +5,19 @@ import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/l
 const pageUrl = `${siteUrl}/current-offers`;
 
 export const metadata: Metadata = {
-  title: "Herbalife Current Offers Price List Australia",
-  description:
-    "See current Herbalife offers and price list through Lose Weight Today. Log in or create a GoHerbalife account to view available member pricing and promotions.",
+  title: "Current Member Offers Australia",
+  description: "Learn how to sign in to the Australian shop to check which member offers are available to your account.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Herbalife Current Offers Price List Australia | Lose Weight Today",
-    description:
-      "See current Herbalife offers and price list through Lose Weight Today, operated by Jaffa and Dan Leffler, Herbalife Independent Members.",
+    title: "Current Member Offers Australia",
+    description: "Learn how to sign in to the Australian shop to check which member offers are available to your account.",
     url: pageUrl,
   },
 };
 
 const structuredData = buildLandingSchema({
   path: "/current-offers",
-  pageName: "Herbalife Current Offers Price List Australia | Lose Weight Today",
+  pageName: "Current Member Offers Australia",
   breadcrumbLabel: "Current Member Offers Australia",
   faqs: defaultFaqs,
   parentCrumb: HUB_PARENT,

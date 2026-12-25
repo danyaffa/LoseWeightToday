@@ -5,21 +5,19 @@ import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/l
 const pageUrl = `${siteUrl}/herbalife-sports-nutrition`;
 
 export const metadata: Metadata = {
-  title: "Herbalife Sports Nutrition Price List Australia",
-  description:
-    "Herbalife sports nutrition price list for Australia, for training, hydration, energy and recovery support. Order through GoHerbalife with Melbourne Herbalife Independent Members.",
+  title: "Sports Nutrition Australia",
+  description: "Find sports nutrition options for hydration, energy and recovery. Browse the Australian catalogue and get help with your order.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Herbalife Sports Nutrition Price List Australia",
-    description:
-      "Herbalife sports nutrition price list for Australia, for training, hydration, energy and recovery support.",
+    title: "Sports Nutrition Australia",
+    description: "Find sports nutrition options for hydration, energy and recovery. Browse the Australian catalogue and get help with your order.",
     url: pageUrl,
   },
 };
 
 const structuredData = buildLandingSchema({
   path: "/herbalife-sports-nutrition",
-  pageName: "Herbalife Sports Nutrition Price List Australia",
+  pageName: "Sports Nutrition Australia",
   breadcrumbLabel: "Sports Nutrition Australia",
   faqs: defaultFaqs,
   parentCrumb: HUB_PARENT,

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { trackCTAClick, trackProductClick, trackPhoneClick } from "@/lib/gtag";
+import { trackProductClick, trackPhoneClick } from "@/lib/gtag";
 
 const productLinks = [
   { href: "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/699", label: "Programs", external: true },
@@ -94,16 +94,6 @@ export default function Navbar() {
               </div>
             )}
           </div>
-
-          <a
-            href="https://weight-loss-shakes.goherbalife.com/Account/Register/Index/en-AU?returnUrl=https://weight-loss-shakes.goherbalife.com/Catalog/Home/Index/en-AU"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ml-2 bg-herbalife-orange text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-orange-600 transition-colors"
-            onClick={() => trackCTAClick("navbar_register_to_shop", "https://weight-loss-shakes.goherbalife.com")}
-          >
-            Register to Shop
-          </a>
         </div>
 
         {/* Mobile Menu Button */}
@@ -164,16 +154,6 @@ export default function Navbar() {
                 ))}
               </div>
             )}
-
-            <a
-              href="https://weight-loss-shakes.goherbalife.com/Account/Register/Index/en-AU?returnUrl=https://weight-loss-shakes.goherbalife.com/Catalog/Home/Index/en-AU"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block text-center bg-herbalife-orange text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-orange-600 transition-colors mt-2"
-              onClick={() => trackCTAClick("mobile_register_to_shop", "https://weight-loss-shakes.goherbalife.com")}
-            >
-              Register to Shop
-            </a>
           </div>
         </div>
       )}

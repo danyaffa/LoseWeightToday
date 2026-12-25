@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import HomePageClient from "@/components/HomePageClient";
+import { TrackedExternalLink } from "@/components/TrackedLink";
+
+const catalogueUrl = "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/699";
+const priceLinks = [
+  { label: "Price List - Herbalife Independent Distributor", tracking: "price_list_first" },
+  { label: "Herbalife Independent Distributor - Price List", tracking: "distributor_first" },
+];
 
 const siteUrl = "https://www.loseweighttoday.com.au";
 
@@ -102,6 +109,17 @@ export default function HomePage() {
                         Independent Nutrition Members Melbourne | Nutrition Products Australia
                       </Link>
                     </li>
+                    {process.env.VERCEL_ENV === "preview" && priceLinks.map(({ label, tracking }) => (
+                      <li key={tracking}>
+                        <TrackedExternalLink
+                          href={catalogueUrl}
+                          trackingLabel={tracking}
+                          className="inline-block py-2 underline underline-offset-4 hover:text-blue-950"
+                        >
+                          {label}
+                        </TrackedExternalLink>
+                      </li>
+                    ))}
                   </ul>
                 )}
               </article>

@@ -17,7 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/privacy-policy`, lastModified: "2026-10-17", changeFrequency: "yearly", priority: 0.3 },
     { url: `${baseUrl}/terms`, lastModified: "2026-10-31", changeFrequency: "yearly", priority: 0.3 },
     { url: `${baseUrl}/925764824480`, lastModified: "2026-08-10", changeFrequency: "monthly", priority: 0.6 },
-    { url: `${baseUrl}/herbalife-products-australia`, lastModified: landingPagesLastModified, changeFrequency: "weekly", priority: 0.85 },
     { url: `${baseUrl}/herbalife-formula-1-shakes-australia`, lastModified: landingPagesLastModified, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/protein-powder-australia`, lastModified: landingPagesLastModified, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/vitamins-and-supplements-australia`, lastModified: landingPagesLastModified, changeFrequency: "weekly", priority: 0.8 },

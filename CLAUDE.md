@@ -27,27 +27,35 @@ The SEO Scout (`lib/seo-scout/`) has its own safeguard for this: it suppresses "
 
 URL slugs (e.g. `/herbalife-formula-1-shakes-australia`) were deliberately left unchanged — the rule's "domain name (URL)" wording most literally targets the hostname, not the path, and renaming slugs would need redirects and risk existing rankings. Revisit only if the owner asks.
 
-## Current state of "Price List" wording (updated 26 Dec 2026)
+## Current state of "Price List" wording (updated 26 Dec 2026, superseded same day)
 
-History: in Dec 2026 the owner, after being shown this rule and its risk twice, chose to put "Herbalife ... Price List Australia" wording in the shop pages' `<title>`, `og:title`, meta descriptions and JSON-LD `pageName`. Commit `99a0c57` later replaced those titles with the generic compliant wording below, which is what is live now.
+History: in Dec 2026 the owner, after being shown this rule and its risk twice, chose to put "Herbalife ... Price List Australia" wording in the shop pages' `<title>`, `og:title`, meta descriptions and JSON-LD `pageName`. Commit `99a0c57` later replaced those titles with generic compliant wording, pending the owner getting Herbalife's actual approval for the wording.
 
-**Pending Herbalife approval:** the owner has asked Herbalife to approve "Herbalife Australia Price List" wording. Until the owner confirms that approval in chat, do not put "Herbalife" or "Price List" into any page title, meta description, JSON-LD name, H1/H2, button label or alt text. Once approved, the plan is to use it in the relevant page title and heading, with a plain "View the price list" button linking to `https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/699`. The owner was advised against "For Herbalife Australia Price List Login" wording (it targets Herbalife's own sign-in searches and can read as an official login page); don't use it unless the owner raises it again.
+**Override, later same day:** the owner then supplied specific competitor title lines (from nutrilife.com.au and mylifeherbal.com) and asked for them applied to the equivalent pages. Before doing this, the owner was asked directly, in chat, whether this meant overriding the pending-Herbalife-approval hold above — the owner confirmed ("push to main", repeated after the question was asked a second time) without saying the actual Herbalife approval had come through. Treat this as the owner's explicit, informed decision to accept the compliance risk again (same as the first exception), not as confirmation that Herbalife approved anything. If Herbalife's approval is later confirmed or denied in chat, update this section accordingly.
 
-Live shop-page titles (also used for `og:title` and JSON-LD `pageName`) — don't change them without the owner's approval, and check their ranking history first:
-- `/herbalife-formula-1-shakes-australia` → "Meal-Replacement Shakes Australia"
-- `/protein-powder-australia` → "Protein Powder & Protein Shakes Australia"
-- `/vitamins-and-supplements-australia` → "Vitamins & Supplements Australia"
-- `/herbalife-weight-management-programs` → "Weight Management Programs Australia"
-- `/herbalife-sports-nutrition` → "Sports Nutrition Australia"
-- `/current-offers` → "Current Member Offers Australia"
-- `/herbalife-delivery-australia` → "Nutrition Product Delivery Australia"
-- Homepage title stays exactly `Lose Weight Today – Healthy Nutrition & Weight Management | Melbourne`.
+Live shop-page titles now (also used for `og:title` and JSON-LD `pageName`) — don't change them without the owner raising it again:
+- `/herbalife-formula-1-shakes-australia` → "Herbalife Formula 1 Nutritional Shake Mix | Australia"
+- `/protein-powder-australia` → "Herbalife Protein Products & Protein Snacks"
+- `/vitamins-and-supplements-australia` → "Herbalife Targeted Supplements | Herbalife Australia"
+- `/herbalife-weight-management-programs` → "Herbalife Weight Loss Programmes | Herbalife Australia"
+- `/herbalife-sports-nutrition` → "Herbalife Sports Nutrition Products"
+- `/business-opportunity` → "Herbalife Membership"
+- `/products-price-list` (still noindex) → title "Herbalife Products & Price List for Australia", visible H1 "Herbalife Price List for Australia" (deliberately different from the title, both owner-specified)
+- `/current-offers` and `/herbalife-delivery-australia` were **not** changed — still "Current Member Offers Australia" / "Nutrition Product Delivery Australia".
+- Homepage title is still untouched: `Lose Weight Today – Healthy Nutrition & Weight Management | Melbourne`. The owner was explicitly asked about the competitors' homepage titles ("Herbalife Australia Distributor", "Herbalife Sydney Distributor") and chose not to apply either — don't add either without the owner raising it again, and the Sydney one is the wrong city regardless.
 
-Leftovers from the earlier exception that are still live, awaiting an owner decision — don't change them without approval, and don't copy their wording anywhere new:
+New pages added 26 Dec 2026, still `robots: noindex` and not linked from nav/footer/sitemap/llms.txt (built on a `staged/` branch, then merged to main at the owner's request — merging to main made the files live/reachable at their URL even though noindex, so "noindex" here means hidden from Google, not hidden from anyone with the link):
+- `/herbalife-weight-loss-enhancers-australia`
+- `/herbalife-energy-boosters-australia`
+- `/herbalife-accessories-australia`
+- `/herbalife-daily-nutrition-australia`
+
+These GoHerbalife catalogue IDs on the new pages are placeholders (reused from the closest existing category) and not confirmed exact matches - verify before linking them from anywhere.
+
+Leftovers from the earlier (Dec 2026, pre-override) exception, status unchanged - don't copy their wording anywhere new without the owner raising it:
 - Homepage tap-to-call banner heading (`components/HomePageClient.tsx`): "Australia products price list" / "Herbalife Independent Distributor – Price List".
 - Homepage price link labels (`app/page.tsx` `priceLinks`): "Price List - Herbalife Independent Distributor" and "Herbalife Independent Distributor - Price List".
-- `public/llms.txt` "Key pages" labels still say "Herbalife ... Price List Australia", which no longer matches the live titles.
-- `/products-price-list` is a noindex page staged for compliance review; keep it noindex unless the owner says otherwise.
+- `public/llms.txt` "Key pages" labels still say "Herbalife ... Price List Australia" in the old wording, which may no longer match the current live titles above - check before relying on it.
 
 ## Retired `/herbalife-products-australia` address
 

@@ -61,12 +61,12 @@ export default async function BusinessOpportunityPage({
             Why Reach Out? What to Expect?
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto mb-8">
-            We&apos;re here to help you get started on your wellness journey with the right support and savings.
+            We&apos;re here to help you get started on your wellness journey with the right support.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-8">
             <div className="bg-gray-50 rounded-xl p-6 border border-gray-200">
               <h3 className="font-heading font-bold text-gray-900 mb-2">Interested in becoming a Preferred Customer</h3>
-              <p className="text-gray-500 text-sm">Save up to 25% on Herbalife products</p>
+              <p className="text-gray-500 text-sm">Shop as a registered customer with personal guidance</p>
             </div>
             <div className="bg-gray-50 rounded-xl p-6 border border-gray-200">
               <h3 className="font-heading font-bold text-gray-900 mb-2">Curious about nutrition products</h3>

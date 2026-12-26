@@ -63,7 +63,12 @@ Owner asked to add "Buy Herbalife products in Australia Online", "Buy Herbalife 
 
 - Homepage (`app/page.tsx`) — **title left untouched** (still locked per the section above). Only `description`/`og:description` were changed to start "Buy Herbalife Products in Australia Online..." and list all 8 states/territories (NSW, VIC, QLD, WA, SA, TAS, ACT, NT).
 - `/herbalife-distributors-melbourne` — title, meta description, `og:title`/`og:description`, and the JSON-LD WebPage `name` all changed to "Buy Herbalife in Melbourne Online | Jaffa and Dan Leffler" (title) / matching description. Visible H1 ("Independent Nutrition Members Melbourne") deliberately left unchanged, same title/H1 split pattern as `/products-price-list`. Added one new body paragraph listing all 8 states/territories by full name.
-- No new state-specific pages (e.g. `/herbalife-sydney`, `/herbalife-brisbane`) were built — "add all the states" was read as adding state coverage to existing pages' copy, not as a request for 8 new pages. If the owner wants dedicated per-state pages, that's a separate, larger task — raise it with them before building.
+- Owner then explicitly asked for Sydney, Brisbane, Perth and Canberra too. Built 4 new live (indexed, in `sitemap.ts`), cross-linked pages using the existing `ShopLandingPage`/`buildLandingSchema` pattern (same as the other shop pages, not the Melbourne page's bespoke `LocalBusiness` layout, since there is no physical presence in these cities — only `WebPage`/`BreadcrumbList`/`FAQPage` schema, no false local-business claim):
+  - `/herbalife-sydney-online` → title/H1 "Buy Herbalife in Sydney Online"
+  - `/herbalife-brisbane-online` → title/H1 "Buy Herbalife in Brisbane Online"
+  - `/herbalife-perth-online` → title/H1 "Buy Herbalife in Perth Online"
+  - `/herbalife-canberra-online` → title/H1 "Buy Herbalife in Canberra Online"
+  Each page's copy is honest about being Australia-wide online delivery from the Melbourne base, not a local branch in that city. Not yet linked from nav/footer/`llms.txt` — only cross-linked to each other and to Melbourne/Formula 1 via `relatedLinks`. No remaining states/capitals were built — raise it again if more are wanted.
 
 ## Retired `/herbalife-products-australia` address
 

@@ -5,7 +5,7 @@ import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/l
 const pageUrl = `${siteUrl}/herbalife-energy-boosters-australia`;
 const title = "Herbalife Energy Boosters Price List Australia";
 const description =
-  "Herbalife energy and focus products, including Afresh Energy Drink Mix, available through GoHerbalife - natural energy support for busy days, with support from Jaffa and Dan Leffler, Herbalife Independent Members in Melbourne.";
+  "Looking for Afresh? It isn't sold through the Australian Herbalife store, but Jaffa and Dan Leffler can recommend a comparable energy product available through GoHerbalife - natural energy support for busy days.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -18,7 +18,14 @@ const structuredData = buildLandingSchema({
   path: "/herbalife-energy-boosters-australia",
   pageName: title,
   breadcrumbLabel: "Energy Boosters Australia",
-  faqs: defaultFaqs,
+  faqs: [
+    {
+      question: "Do you sell Herbalife Afresh in Australia?",
+      answer:
+        "Afresh Energy Drink Mix isn't available through the Australian Herbalife store. Customers who ask us about Afresh are usually looking for a similar natural energy boost - Jaffa and Dan Leffler can recommend a comparable product that is available through GoHerbalife.",
+    },
+    ...defaultFaqs,
+  ],
 });
 
 export default function EnergyBoostersPage() {
@@ -28,7 +35,7 @@ export default function EnergyBoostersPage() {
       <ShopLandingPage
         breadcrumbLabel="Energy Boosters Australia"
         h1={title}
-        intro="Herbalife energy and focus products, including Afresh Energy Drink Mix, are designed to give you a natural lift and support mental focus throughout the day, as part of a balanced diet and active lifestyle. Lose Weight Today helps Australian customers choose suitable products and order through the official GoHerbalife platform."
+        intro="Looking for Afresh? It isn't sold through the Australian Herbalife store - Jaffa and Dan Leffler can recommend a comparable natural energy and focus product that is. These products are designed to give you a natural lift and support mental focus throughout the day, as part of a balanced diet and active lifestyle. Lose Weight Today helps Australian customers choose suitable products and order through the official GoHerbalife platform."
         trackingPrefix="herbalife_energy_boosters_australia"
         parentLink={{ label: HUB_PARENT.name, href: HUB_PARENT.path }}
         relatedLinks={[LANDING_PAGE_LINKS.sportsNutrition, LANDING_PAGE_LINKS.formula1, LANDING_PAGE_LINKS.protein]}

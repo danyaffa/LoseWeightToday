@@ -5,21 +5,19 @@ import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/l
 const pageUrl = `${siteUrl}/vitamins-and-supplements-australia`;
 
 export const metadata: Metadata = {
-  title: "Herbalife Vitamins & Supplements Price List Australia",
-  description:
-    "Herbalife vitamins, herbal teas, fibre and supplements price list for Australia with Herbalife Independent Members in Melbourne.",
+  title: "Vitamins & Supplements Australia",
+  description: "Browse multivitamins, fibre supplements and herbal teas available in Australia. Get help choosing products and ordering online.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Herbalife Vitamins & Supplements Price List Australia",
-    description:
-      "Herbalife vitamins, herbal teas, fibre and supplements price list for Australia with Herbalife Independent Members in Melbourne.",
+    title: "Vitamins & Supplements Australia",
+    description: "Browse multivitamins, fibre supplements and herbal teas available in Australia. Get help choosing products and ordering online.",
     url: pageUrl,
   },
 };
 
 const structuredData = buildLandingSchema({
   path: "/vitamins-and-supplements-australia",
-  pageName: "Herbalife Vitamins & Supplements Price List Australia",
+  pageName: "Vitamins & Supplements Australia",
   breadcrumbLabel: "Vitamins & Supplements Australia",
   faqs: defaultFaqs,
   parentCrumb: HUB_PARENT,

@@ -5,14 +5,12 @@ import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/l
 const pageUrl = `${siteUrl}/herbalife-formula-1-shakes-australia`;
 
 export const metadata: Metadata = {
-  title: "Herbalife Formula 1 Shakes Price List Australia",
-  description:
-    "Herbalife Formula 1 shakes price list for Australia, including flavours, usage and how to order through GoHerbalife with Melbourne-based Herbalife Independent Members.",
+  title: "Meal-Replacement Shakes Australia",
+  description: "Explore meal-replacement shake flavours and find out how to order online in Australia or get product guidance in Melbourne.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Herbalife Formula 1 Shakes Price List Australia | Lose Weight Today",
-    description:
-      "Herbalife Formula 1 shakes price list for Australia and how to order through GoHerbalife with Melbourne-based Herbalife Independent Members.",
+    title: "Meal-Replacement Shakes Australia",
+    description: "Explore meal-replacement shake flavours and find out how to order online in Australia or get product guidance in Melbourne.",
     url: pageUrl,
   },
 };
@@ -34,7 +32,7 @@ const productSchema = {
 
 const structuredData = buildLandingSchema({
   path: "/herbalife-formula-1-shakes-australia",
-  pageName: "Herbalife Formula 1 Shakes Price List Australia | Lose Weight Today",
+  pageName: "Meal-Replacement Shakes Australia",
   breadcrumbLabel: "Meal-Replacement Shakes Australia",
   faqs: defaultFaqs,
   productSchema,

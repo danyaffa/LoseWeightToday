@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import HomePageClient from "@/components/HomePageClient";
+import { TrackedExternalLink } from "@/components/TrackedLink";
+
+const catalogueUrl = "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/699";
+const priceLinks = [
+  { label: "Price List - Herbalife Independent Distributor", tracking: "price_list_first" },
+  { label: "Herbalife Independent Distributor - Price List", tracking: "distributor_first" },
+];
 
 const siteUrl = "https://www.loseweighttoday.com.au";
 
@@ -17,8 +24,21 @@ const faqs = [
   },
   {
     question: "How do I buy Herbalife products in Australia?",
+    showOrderingLinks: true,
     answer:
       "You can order Herbalife products online through the official Herbalife store linked from this website, with Australia-wide delivery, or contact Jaffa and Dan Leffler directly for local assistance in Melbourne.",
+  },
+  {
+    question: "Where can I check the current Australian product price list?",
+    answer:
+      "Choose Shop Products to open the Australian catalogue. Select the product, flavour and pack size you want, then sign in for full pricing. If you need help finding an item, call Jaffa or Dan on 0478 965 828.",
+    helpLink: { href: "/#products", label: "Browse nutrition products by category" },
+  },
+  {
+    question: "Can I order in person in Melbourne?",
+    answer:
+      "Yes. Visit Jaffa and Dan at 23 Salisbury Street, Caulfield North, VIC 3161, between 9 am and 8 pm any day of the week. You can also order online for delivery across Australia.",
+    helpLink: { href: "/contact", label: "Get directions and contact details" },
   },
   {
     question: "What Herbalife products are most popular in Australia?",
@@ -34,8 +54,8 @@ const structuredData = {
       "@type": "WebPage",
       "@id": `${siteUrl}/#webpage`,
       url: siteUrl,
-      name: "Independent Nutrition Members Melbourne | Nutrition Products Australia",
-      dateModified: "2026-12-20",
+      name: "Lose Weight Today – Healthy Nutrition & Weight Management | Melbourne",
+      dateModified: "2026-12-26",
       about: { "@id": `${siteUrl}/#organization` },
     },
     {
@@ -54,12 +74,12 @@ const structuredData = {
 };
 
 export const metadata: Metadata = {
-  title: "Independent Nutrition Members Melbourne | Nutrition Products Australia",
+  title: { absolute: "Lose Weight Today – Healthy Nutrition & Weight Management | Melbourne" },
   description:
     "Jaffa and Dan Leffler, Independent Nutrition Members in Melbourne. Contact them in Caulfield North, browse nutrition products and order online Australia-wide.",
   alternates: { canonical: "https://www.loseweighttoday.com.au" },
   openGraph: {
-    title: "Independent Nutrition Members Melbourne | Lose Weight Today",
+    title: "Lose Weight Today – Healthy Nutrition & Weight Management | Melbourne",
     description:
       "Jaffa and Dan Leffler, Independent Nutrition Members, based in Caulfield North, Melbourne, with local assistance and Australia-wide online ordering.",
     url: "https://www.loseweighttoday.com.au",
@@ -77,13 +97,48 @@ export default function HomePage() {
       <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4">
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-gray-900 text-center mb-10">
-            Nutrition Products Australia FAQs
+            Ordering nutrition products in Australia
           </h2>
           <div className="space-y-5">
             {faqs.map((faq) => (
               <article key={faq.question} className="rounded-xl border border-gray-200 bg-white p-6">
                 <h3 className="font-heading text-xl font-bold text-gray-900 mb-3">{faq.question}</h3>
                 <p className="text-gray-700">{faq.answer}</p>
+                {faq.helpLink && (
+                  <Link href={faq.helpLink.href} className="mt-3 inline-block font-semibold text-blue-800 underline underline-offset-4">
+                    {faq.helpLink.label}
+                  </Link>
+                )}
+                {faq.showOrderingLinks && (
+                  <ul className="mt-4 space-y-1 font-semibold text-blue-800">
+                    <li>
+                      <Link href="/about" className="inline-block py-2 underline underline-offset-4 hover:text-blue-950">
+                        Herbalife Independent Distributor - Jaffa
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/products-price-list" className="inline-block py-2 underline underline-offset-4 hover:text-blue-950">
+                        Login to View Products &amp; Pricing
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/contact" className="inline-block py-2 underline underline-offset-4 hover:text-blue-950">
+                        Independent Nutrition Members Melbourne | Nutrition Products Australia
+                      </Link>
+                    </li>
+                    {process.env.VERCEL_ENV === "preview" && priceLinks.map(({ label, tracking }) => (
+                      <li key={tracking}>
+                        <TrackedExternalLink
+                          href={catalogueUrl}
+                          trackingLabel={tracking}
+                          className="inline-block py-2 underline underline-offset-4 hover:text-blue-950"
+                        >
+                          {label}
+                        </TrackedExternalLink>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </article>
             ))}
           </div>

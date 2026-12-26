@@ -52,7 +52,7 @@ const faqs = [
   {
     question: "How much does it cost?",
     answer:
-      "Our programs are designed to be an affordable meal replacement alternative. When you compare the cost per meal to eating out or buying groceries, many clients find it comparable or even cheaper. Contact us for specific pricing.",
+      "Pricing depends on the products, flavours and pack sizes you choose. Sign in to the Australian online shop to see full pricing, or contact Jaffa and Dan for help choosing products.",
   },
   {
     question: "Am I locked into purchasing?",

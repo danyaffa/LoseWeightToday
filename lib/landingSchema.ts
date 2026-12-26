@@ -1,7 +1,7 @@
 const siteUrl = "https://www.loseweighttoday.com.au";
 
-const LANDING_PAGES_LAST_UPDATED_ISO = "2026-10-31";
-const LANDING_PAGES_LAST_UPDATED_DISPLAY = "October 31, 2026";
+const LANDING_PAGES_LAST_UPDATED_ISO = "2026-12-26";
+const LANDING_PAGES_LAST_UPDATED_DISPLAY = "December 26, 2026";
 
 type Faq = { question: string; answer: string };
 
@@ -68,10 +68,10 @@ export function buildLandingSchema({
   return { "@context": "https://schema.org", "@graph": graph };
 }
 
-export const HUB_PARENT = { name: "Nutrition Products Australia", path: "/herbalife-products-australia" };
+export const HUB_PARENT = { name: "Nutrition Products Australia", path: "/#products" };
 
 export const LANDING_PAGE_LINKS = {
-  hub: { label: "Nutrition Products Australia", description: "Browse all nutrition product categories in one place.", href: "/herbalife-products-australia" },
+  hub: { label: "Nutrition Products Australia", description: "Browse all nutrition product categories in one place.", href: "/#products" },
   formula1: { label: "Meal-Replacement Shakes", description: "Meal-replacement shakes available in a range of flavours.", href: "/herbalife-formula-1-shakes-australia" },
   protein: { label: "Protein Products", description: "Protein shakes and supplements for everyday nutrition and active lifestyles.", href: "/protein-powder-australia" },
   vitamins: { label: "Vitamins & Supplements", description: "Daily nutrition, fibre, herbal teas and targeted supplements.", href: "/vitamins-and-supplements-australia" },

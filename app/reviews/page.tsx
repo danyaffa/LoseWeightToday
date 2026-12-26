@@ -254,30 +254,10 @@ function StarRating({ rating }: { rating: number }) {
   );
 }
 
-const reviewSchema = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": "https://www.loseweighttoday.com.au/#organization",
-  name: "Lose Weight Today - Jaffa and Dan Leffler, Independent Nutrition Members",
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "29",
-  },
-  review: reviews
-    .filter((r) => r.text)
-    .map((r) => ({
-      "@type": "Review",
-      author: { "@type": "Person", name: r.name },
-      reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: "5" },
-      reviewBody: r.text,
-    })),
-};
 
 export default function ReviewsPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }} />
 
       {/* Hero */}
       <section className="bg-gradient-to-br from-herbalife-green to-green-800 text-white py-16">

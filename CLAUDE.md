@@ -25,22 +25,34 @@ This was fixed sitewide across commits `9d8faf0`, `53ac643`, and `c23d7d8` (Dec 
 
 The SEO Scout (`lib/seo-scout/`) has its own safeguard for this: it suppresses "herbalife"/"herbalife australia" ranking-opportunity findings as false positives, since chasing those rankings via on-page titles would require violating this rule.
 
-URL slugs (e.g. `/herbalife-products-australia`) were deliberately left unchanged — the rule's "domain name (URL)" wording most literally targets the hostname, not the path, and renaming slugs would need redirects and risk existing rankings. Revisit only if the owner asks.
+URL slugs (e.g. `/herbalife-formula-1-shakes-australia`) were deliberately left unchanged — the rule's "domain name (URL)" wording most literally targets the hostname, not the path, and renaming slugs would need redirects and risk existing rankings. Revisit only if the owner asks.
 
-### Exception the owner explicitly chose (Dec 2026)
+## Current state of "Price List" wording (updated 26 Dec 2026)
 
-The owner was shown this rule and the exact risk twice (once in chat, once via an explicit yes/no question) and chose anyway to use "Herbalife ... Price List Australia"-style page `<title>`/`og:title`/JSON-LD `pageName` wording, to copy a competitor's ranking organic search-result title, then asked for it to be applied across every product/shop page's titles and meta descriptions, not just one. This is a deliberate, informed owner decision to accept the compliance risk — not an oversight.
+History: in Dec 2026 the owner, after being shown this rule and its risk twice, chose to put "Herbalife ... Price List Australia" wording in the shop pages' `<title>`, `og:title`, meta descriptions and JSON-LD `pageName`. Commit `99a0c57` later replaced those titles with the generic compliant wording below, which is what is live now.
 
-Applied to the `<title>`, `og:title`, meta/`og:description`, and JSON-LD `pageName` of:
-- `/herbalife-products-australia` → "Herbalife Australia Product List"
-- `/herbalife-formula-1-shakes-australia` → "Herbalife Formula 1 Shakes Price List Australia"
-- `/protein-powder-australia` → "Herbalife Protein Powder Price List Australia"
-- `/vitamins-and-supplements-australia` → "Herbalife Vitamins & Supplements Price List Australia"
-- `/herbalife-weight-management-programs` → "Herbalife Weight Management Programs Price List Australia"
-- `/herbalife-sports-nutrition` → "Herbalife Sports Nutrition Price List Australia"
-- `/current-offers` → "Herbalife Current Offers Price List Australia"
-- `/herbalife-delivery-australia` → "Herbalife Price List & Delivery Australia"
-- The homepage and the hub page both also got a bold on-page "Herbalife Australia Product List" heading next to a "Tap to Call Now" click-to-call banner.
-- `llms.txt`'s "Key pages" labels were updated to match.
+**Pending Herbalife approval:** the owner has asked Herbalife to approve "Herbalife Australia Price List" wording. Until the owner confirms that approval in chat, do not put "Herbalife" or "Price List" into any page title, meta description, JSON-LD name, H1/H2, button label or alt text. Once approved, the plan is to use it in the relevant page title and heading, with a plain "View the price list" button linking to `https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/699`. The owner was advised against "For Herbalife Australia Price List Login" wording (it targets Herbalife's own sign-in searches and can read as an official login page); don't use it unless the owner raises it again.
 
-Don't "fix" any of this back to compliant generic wording without the owner raising it again. The actual visible H1/breadcrumb text on these pages (e.g. "Nutrition Products Australia") was left as the compliant version — only the title tag, meta description, and the one new bold heading per page changed. `/wellness-evaluation`, `/herbalife-distributors-melbourne`, and every other non-shop page were left untouched and stay fully compliant.
+Live shop-page titles (also used for `og:title` and JSON-LD `pageName`) — don't change them without the owner's approval, and check their ranking history first:
+- `/herbalife-formula-1-shakes-australia` → "Meal-Replacement Shakes Australia"
+- `/protein-powder-australia` → "Protein Powder & Protein Shakes Australia"
+- `/vitamins-and-supplements-australia` → "Vitamins & Supplements Australia"
+- `/herbalife-weight-management-programs` → "Weight Management Programs Australia"
+- `/herbalife-sports-nutrition` → "Sports Nutrition Australia"
+- `/current-offers` → "Current Member Offers Australia"
+- `/herbalife-delivery-australia` → "Nutrition Product Delivery Australia"
+- Homepage title stays exactly `Lose Weight Today – Healthy Nutrition & Weight Management | Melbourne`.
+
+Leftovers from the earlier exception that are still live, awaiting an owner decision — don't change them without approval, and don't copy their wording anywhere new:
+- Homepage tap-to-call banner heading (`components/HomePageClient.tsx`): "Australia products price list" / "Herbalife Independent Distributor – Price List".
+- Homepage price link labels (`app/page.tsx` `priceLinks`): "Price List - Herbalife Independent Distributor" and "Herbalife Independent Distributor - Price List".
+- `public/llms.txt` "Key pages" labels still say "Herbalife ... Price List Australia", which no longer matches the live titles.
+- `/products-price-list` is a noindex page staged for compliance review; keep it noindex unless the owner says otherwise.
+
+## Retired `/herbalife-products-australia` address
+
+The page was deleted in commit `f325554`. On 26 Dec 2026 the owner chose to reconnect the address as a redirect, not a page: `next.config.ts` sends it with a temporary (307) redirect to `https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/699`. Don't recreate it as a page, and don't add it to the sitemap. Keep the redirect temporary unless the owner asks for a permanent one.
+
+## Shopping links
+
+General "Shop Products" CTAs use `https://weight-loss-shakes.goherbalife.com/Catalog/Home/Index/en-AU`. Never replace a shop link with a direct registration URL, and never reintroduce the removed Register buttons.

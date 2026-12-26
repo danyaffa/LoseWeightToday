@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { TrackedExternalLink } from "@/components/TrackedLink";
 
 const title = "Herbalife Products & Price List for Australia";
+const heading = "Herbalife Price List for Australia";
 const description = "Browse nutrition programmes in Jaffa and Dan Leffler’s GoHerbalife shop. Learn how to register or log in for full pricing details.";
 const url = "https://www.loseweighttoday.com.au/products-price-list";
 const catalogue = "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/699";
@@ -22,7 +23,7 @@ export default function ProductsPriceListPage() {
         Jaffa and Dan Leffler · Herbalife Independent Distributors
       </p>
       <h1 className="font-heading text-3xl font-bold leading-tight text-gray-900 md:text-5xl">
-        {title}
+        {heading}
       </h1>
       <p className="mt-6 text-lg text-gray-700">
         The link below opens the Programmes section of our Australian GoHerbalife shop in a new tab.

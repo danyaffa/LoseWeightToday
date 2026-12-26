@@ -162,7 +162,7 @@ export default function HomePageClient() {
               <div className="flex justify-center">
                 <Image
                   src="/seven-ways.png"
-                  alt="7 Ways to Consume Formula 1 Shake Mix — Pancakes, Shake, Waffles, Muffin, Energy Bites, Oats, Shake Bowl"
+                  alt="7 ways to enjoy a meal-replacement shake mix — Pancakes, Shake, Waffles, Muffin, Energy Bites, Oats, Shake Bowl"
                   width={1026}
                   height={1546}
                   className="rounded-xl w-full max-w-lg h-auto"
@@ -283,7 +283,7 @@ export default function HomePageClient() {
                 Be Your Own Boss
               </h2>
               <p className="text-lg text-orange-100 mb-6">
-                Join us as a Herbalife Independent Distributor. Enjoy discounted products, earn retail
+                Join us as a Herbalife Independent Distributor. Buy products for your own use, earn retail
                 profit, and build a flexible business around your lifestyle. 90-day money-back guarantee
                 on membership.
               </p>

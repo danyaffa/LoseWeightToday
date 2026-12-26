@@ -94,7 +94,7 @@ export default function BusinessOpportunityForm({ registrationType }: { registra
                 required
                 placeholder={
                   registrationType === "preferred"
-                    ? "I'd like to become a Preferred Customer and enjoy 25% discounts..."
+                    ? "I'd like to become a Preferred Customer..."
                     : registrationType === "member"
                     ? "I'm interested in becoming an Independent Nutrition Member..."
                     : "Tell us about your wellness goals or questions..."

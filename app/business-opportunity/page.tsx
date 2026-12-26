@@ -4,8 +4,8 @@ import { TrackedExternalLink } from "@/components/TrackedLink";
 
 const benefits = [
   {
-    title: "Discounted Products",
-    description: "Purchase Herbalife products at discounted prices for your own personal use.",
+    title: "Products for Personal Use",
+    description: "Purchase Herbalife products as a Member for your own personal use.",
   },
   {
     title: "Retail Profit",

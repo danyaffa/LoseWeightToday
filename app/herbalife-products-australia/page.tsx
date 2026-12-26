@@ -9,12 +9,12 @@ const pageUrl = "https://www.loseweighttoday.com.au/herbalife-products-australia
 export const metadata: Metadata = {
   title: "Herbalife Australia Product List",
   description:
-    "Buy Herbalife products in Australia with Jaffa and Dan Leffler, Herbalife Independent Members in Melbourne. Browse shakes, protein, vitamins and supplements.",
+    "Buy Herbalife Products in Australia Online. Express delivery through GoHerbalife - shakes, protein, vitamins, weight management and sports nutrition products, with support from Jaffa and Dan Leffler, Herbalife Independent Members in Melbourne.",
   alternates: { canonical: pageUrl },
   openGraph: {
     title: "Herbalife Australia Product List",
     description:
-      "Buy Herbalife products in Australia with Jaffa and Dan Leffler, Herbalife Independent Members in Melbourne.",
+      "Buy Herbalife Products in Australia Online. Express delivery through GoHerbalife - shakes, protein, vitamins, weight management and sports nutrition products.",
     url: pageUrl,
   },
 };

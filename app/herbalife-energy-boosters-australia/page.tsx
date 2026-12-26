@@ -22,7 +22,7 @@ const structuredData = buildLandingSchema({
     {
       question: "Do you sell Herbalife Afresh in Australia?",
       answer:
-        "Afresh Energy Drink Mix isn't available through the Australian Herbalife store. Customers who ask us about Afresh are usually looking for a similar natural energy boost - Jaffa and Dan Leffler can recommend a comparable product that is available through GoHerbalife.",
+        "Afresh Energy Drink Mix isn't available through the Australian Herbalife store. Instant Herbal Beverage is the closest Australian equivalent - see our Herbalife Afresh Australia page for details and flavours.",
     },
     ...defaultFaqs,
   ],
@@ -38,7 +38,12 @@ export default function EnergyBoostersPage() {
         intro="Looking for Afresh? It isn't sold through the Australian Herbalife store - Jaffa and Dan Leffler can recommend a comparable natural energy and focus product that is. These products are designed to give you a natural lift and support mental focus throughout the day, as part of a balanced diet and active lifestyle. Lose Weight Today helps Australian customers choose suitable products and order through the official GoHerbalife platform."
         trackingPrefix="herbalife_energy_boosters_australia"
         parentLink={{ label: HUB_PARENT.name, href: HUB_PARENT.path }}
-        relatedLinks={[LANDING_PAGE_LINKS.sportsNutrition, LANDING_PAGE_LINKS.formula1, LANDING_PAGE_LINKS.protein]}
+        relatedLinks={[
+          { label: "Herbalife Afresh Australia", description: "Looking for Afresh? See the closest Australian equivalent.", href: "/herbalife-afresh-australia" },
+          LANDING_PAGE_LINKS.sportsNutrition,
+          LANDING_PAGE_LINKS.formula1,
+          LANDING_PAGE_LINKS.protein,
+        ]}
       />
     </>
   );

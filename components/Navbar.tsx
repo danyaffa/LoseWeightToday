@@ -93,7 +93,7 @@ export default function Navbar() {
     <header ref={header} className="bg-white shadow-md sticky top-0 z-50">
       {/* Top bar */}
       <div className="bg-herbalife-green text-white text-center text-sm py-2 px-4">
-        <p>Jaffa and Dan Leffler, Herbalife Independent Members</p>
+        <p>Jaffa and Dan Leffler, Herbalife Independent Members - Since 1993</p>
         <a
           href="tel:0478965828"
           onClick={() => trackPhoneClick()}

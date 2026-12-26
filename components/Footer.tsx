@@ -104,7 +104,7 @@ export default function Footer() {
       <div className="border-t border-gray-700">
         <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between text-sm text-gray-400">
           <p>&copy; {new Date().getFullYear()} Leffler International Investments Pty Ltd. All rights reserved.</p>
-          <p className="mt-1 md:mt-0">ABN: 90124089345 | Jaffa and Dan Leffler, Herbalife Independent Members</p>
+          <p className="mt-1 md:mt-0">ABN: 90124089345 | Jaffa and Dan Leffler, Herbalife Independent Members - Since 1993</p>
         </div>
       </div>
     </footer>

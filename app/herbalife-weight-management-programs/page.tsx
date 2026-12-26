@@ -5,11 +5,11 @@ import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/l
 const pageUrl = `${siteUrl}/herbalife-weight-management-programs`;
 
 export const metadata: Metadata = {
-  title: "Weight Management Programs Australia",
+  title: { absolute: "Herbalife Weight Loss Programmes | Herbalife Australia" },
   description: "Explore weight management programs in Australia and learn how to get personal guidance from Jaffa and Dan in Melbourne.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Weight Management Programs Australia",
+    title: "Herbalife Weight Loss Programmes | Herbalife Australia",
     description: "Explore weight management programs in Australia and learn how to get personal guidance from Jaffa and Dan in Melbourne.",
     url: pageUrl,
   },
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 const structuredData = buildLandingSchema({
   path: "/herbalife-weight-management-programs",
-  pageName: "Weight Management Programs Australia",
+  pageName: "Herbalife Weight Loss Programmes | Herbalife Australia",
   breadcrumbLabel: "Weight Management Programs Australia",
   faqs: defaultFaqs,
   parentCrumb: HUB_PARENT,

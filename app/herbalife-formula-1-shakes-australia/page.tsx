@@ -5,11 +5,11 @@ import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/l
 const pageUrl = `${siteUrl}/herbalife-formula-1-shakes-australia`;
 
 export const metadata: Metadata = {
-  title: "Meal-Replacement Shakes Australia",
+  title: { absolute: "Herbalife Formula 1 Nutritional Shake Mix | Australia" },
   description: "Explore meal-replacement shake flavours and find out how to order online in Australia or get product guidance in Melbourne.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Meal-Replacement Shakes Australia",
+    title: "Herbalife Formula 1 Nutritional Shake Mix | Australia",
     description: "Explore meal-replacement shake flavours and find out how to order online in Australia or get product guidance in Melbourne.",
     url: pageUrl,
   },
@@ -32,7 +32,7 @@ const productSchema = {
 
 const structuredData = buildLandingSchema({
   path: "/herbalife-formula-1-shakes-australia",
-  pageName: "Meal-Replacement Shakes Australia",
+  pageName: "Herbalife Formula 1 Nutritional Shake Mix | Australia",
   breadcrumbLabel: "Meal-Replacement Shakes Australia",
   faqs: defaultFaqs,
   productSchema,

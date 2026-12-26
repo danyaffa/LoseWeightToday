@@ -5,11 +5,11 @@ import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/l
 const pageUrl = `${siteUrl}/vitamins-and-supplements-australia`;
 
 export const metadata: Metadata = {
-  title: "Vitamins & Supplements Australia",
+  title: { absolute: "Herbalife Targeted Supplements | Herbalife Australia" },
   description: "Browse multivitamins, fibre supplements and herbal teas available in Australia. Get help choosing products and ordering online.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Vitamins & Supplements Australia",
+    title: "Herbalife Targeted Supplements | Herbalife Australia",
     description: "Browse multivitamins, fibre supplements and herbal teas available in Australia. Get help choosing products and ordering online.",
     url: pageUrl,
   },
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 const structuredData = buildLandingSchema({
   path: "/vitamins-and-supplements-australia",
-  pageName: "Vitamins & Supplements Australia",
+  pageName: "Herbalife Targeted Supplements | Herbalife Australia",
   breadcrumbLabel: "Vitamins & Supplements Australia",
   faqs: defaultFaqs,
   parentCrumb: HUB_PARENT,

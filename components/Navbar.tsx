@@ -5,10 +5,10 @@ import { trackProductClick, trackPhoneClick } from "@/lib/gtag";
 
 const productLinks = [
   { href: "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/3201", label: "Formula 1 Shakes", external: true },
-  { href: "https://weight-loss-shakes.goherbalife.com/Catalog/Product/Details/en-AU/0194", label: "Protein Powder", external: true },
+  { href: "https://weight-loss-shakes.goherbalife.com/Catalog/Product/Details/en-AU/0194", label: "Personalised Protein Powder", external: true },
   { href: "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/699", label: "Weight Management Programs", external: true },
   { href: "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/3223", label: "Weight Management Range", external: true },
-  { href: "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/3342", label: "Sports Nutrition", external: true },
+  { href: "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/3342", label: "Energy & Fitness Range", external: true },
   { href: "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/3325", label: "Herbalife24 Sport", external: true },
   { href: "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/3222", label: "Vitamins & Supplements", external: true },
   { href: "/business-opportunity", label: "Business Opportunity", external: false },

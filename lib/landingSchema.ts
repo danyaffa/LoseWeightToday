@@ -1,7 +1,7 @@
 const siteUrl = "https://www.loseweighttoday.com.au";
 
-const LANDING_PAGES_LAST_UPDATED_ISO = "2026-10-31";
-const LANDING_PAGES_LAST_UPDATED_DISPLAY = "October 31, 2026";
+const LANDING_PAGES_LAST_UPDATED_ISO = "2026-12-26";
+const LANDING_PAGES_LAST_UPDATED_DISPLAY = "December 26, 2026";
 
 type Faq = { question: string; answer: string };
 

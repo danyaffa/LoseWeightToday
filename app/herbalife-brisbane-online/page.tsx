@@ -8,12 +8,12 @@ const title = "Buy Herbalife in Brisbane Online";
 export const metadata: Metadata = {
   title: { absolute: title },
   description:
-    "Buy Herbalife in Brisbane Online from Jaffa and Dan Leffler, Herbalife Independent Members. Order Formula 1 shakes, protein and nutrition products for delivery across Brisbane and Queensland.",
+    "Buy Herbalife in Brisbane Online from Jaffa and Dan Leffler, Herbalife Independent Members. Order Formula 1 shakes, protein and nutrition products for delivery across Brisbane and Queensland (QLD).",
   alternates: { canonical: pageUrl },
   openGraph: {
     title,
     description:
-      "Buy Herbalife in Brisbane Online from Jaffa and Dan Leffler, Herbalife Independent Members. Order Formula 1 shakes, protein and nutrition products for delivery across Brisbane and Queensland.",
+      "Buy Herbalife in Brisbane Online from Jaffa and Dan Leffler, Herbalife Independent Members. Order Formula 1 shakes, protein and nutrition products for delivery across Brisbane and Queensland (QLD).",
     url: pageUrl,
   },
 };
@@ -26,7 +26,7 @@ const structuredData = buildLandingSchema({
     {
       question: "Do you deliver Herbalife products to Brisbane?",
       answer:
-        "Yes. Jaffa and Dan Leffler are Herbalife Independent Members based in Melbourne, and ship Herbalife products Australia-wide online, including to Brisbane and the rest of Queensland.",
+        "Yes. Jaffa and Dan Leffler are Herbalife Independent Members based in Melbourne, and ship Herbalife products Australia-wide online, including to Brisbane and the rest of Queensland (QLD). If you're searching for Herbalife distributors in Brisbane, Queensland, Jaffa and Dan can be contacted directly online.",
     },
     ...defaultFaqs,
   ],
@@ -40,7 +40,7 @@ export default function HerbalifeBrisbaneOnlinePage() {
       <ShopLandingPage
         breadcrumbLabel="Brisbane"
         h1={title}
-        intro="Order Herbalife products online for delivery to Brisbane and anywhere in Queensland. Jaffa and Dan Leffler, Herbalife Independent Members based in Melbourne, help customers choose the right products and order through the official GoHerbalife catalogue, with Australia-wide shipping."
+        intro="Order Herbalife products online for delivery to Brisbane and anywhere in Queensland (QLD). Jaffa and Dan Leffler, Herbalife Independent Members based in Melbourne, help customers choose the right products and order through the official GoHerbalife catalogue, with Australia-wide shipping."
         trackingPrefix="herbalife_brisbane_online"
         parentLink={{ label: HUB_PARENT.name, href: HUB_PARENT.path }}
         relatedLinks={[

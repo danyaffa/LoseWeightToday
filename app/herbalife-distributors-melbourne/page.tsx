@@ -24,7 +24,7 @@ const faqs = [
   {
     question: "Where can I find a Herbalife distributor in Melbourne?",
     answer:
-      "Jaffa and Dan Leffler are Herbalife Independent Members based at 23 Salisbury Street, Caulfield North, Melbourne, Victoria 3161.",
+      "Jaffa and Dan Leffler are Herbalife Independent Members based at 23 Salisbury Street, Caulfield North, Melbourne, Victoria (VIC) 3161.",
   },
   {
     question: "Can I order Herbalife products online in Australia?",
@@ -150,8 +150,9 @@ export default function HerbalifeDistributorsMelbournePage() {
             </p>
             <p className="text-gray-700 text-lg mb-4">
               Online orders are delivered Australia-wide to every state and territory — New South
-              Wales, Victoria, Queensland, Western Australia, South Australia, Tasmania, the
-              Australian Capital Territory and the Northern Territory.
+              Wales (NSW), Victoria (VIC), Queensland (QLD), Western Australia (WA), South Australia
+              (SA), Tasmania (TAS), the Australian Capital Territory (ACT) and the Northern
+              Territory (NT).
             </p>
             <ProductCategoriesButton />
           </div>

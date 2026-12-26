@@ -28,7 +28,7 @@ export default function DailyNutritionPage() {
       <ShopLandingPage
         breadcrumbLabel="Daily Nutrition Australia"
         h1={title}
-        intro="Herbalife daily nutrition products are designed to be simple, everyday additions to a balanced diet. Lose Weight Today helps Australian customers choose suitable products and order through the official GoHerbalife platform."
+        intro="Herbalife daily nutrition products, also known as Inner Nutrition products, are designed to be simple, everyday additions to a balanced diet. Lose Weight Today helps Australian customers choose suitable products and order through the official GoHerbalife platform."
         trackingPrefix="herbalife_daily_nutrition_australia"
         parentLink={{ label: HUB_PARENT.name, href: HUB_PARENT.path }}
         relatedLinks={[LANDING_PAGE_LINKS.vitamins, LANDING_PAGE_LINKS.formula1, LANDING_PAGE_LINKS.protein]}

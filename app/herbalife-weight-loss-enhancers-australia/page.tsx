@@ -5,7 +5,7 @@ import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/l
 const pageUrl = `${siteUrl}/herbalife-weight-loss-enhancers-australia`;
 const title = "Herbalife Weight Loss Enhancers Price List Australia";
 const description =
-  "Herbalife weight loss enhancer products available through GoHerbalife - metabolism support, cravings control and healthier snack alternatives, with support from Jaffa and Dan Leffler, Herbalife Independent Members in Melbourne.";
+  "Herbalife weight loss enhancer products, including Cell-U-Loss, available through GoHerbalife - metabolism support, cravings control and healthier snack alternatives, with support from Jaffa and Dan Leffler, Herbalife Independent Members in Melbourne.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -28,7 +28,7 @@ export default function WeightLossEnhancersPage() {
       <ShopLandingPage
         breadcrumbLabel="Weight Loss Enhancers Australia"
         h1={title}
-        intro="Herbalife weight loss enhancer products are designed to support metabolism, help manage cravings and provide healthier snack alternatives to empty calories, as part of a balanced diet. Lose Weight Today helps Australian customers choose suitable products and order through the official GoHerbalife platform."
+        intro="Herbalife weight loss enhancer products, including Cell-U-Loss, are designed to support metabolism, help manage cravings and provide healthier snack alternatives to empty calories, as part of a balanced diet. Lose Weight Today helps Australian customers choose suitable products and order through the official GoHerbalife platform."
         trackingPrefix="herbalife_weight_loss_enhancers_australia"
         parentLink={{ label: HUB_PARENT.name, href: HUB_PARENT.path }}
         relatedLinks={[LANDING_PAGE_LINKS.weightManagement, LANDING_PAGE_LINKS.formula1, LANDING_PAGE_LINKS.sportsNutrition]}

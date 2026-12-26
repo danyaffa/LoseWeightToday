@@ -26,7 +26,7 @@ const structuredData = buildLandingSchema({
     {
       question: "Do you deliver Herbalife products to Canberra?",
       answer:
-        "Yes. Jaffa and Dan Leffler are Herbalife Independent Members based in Melbourne, and ship Herbalife products Australia-wide online, including to Canberra and the Australian Capital Territory.",
+        "Yes. Jaffa and Dan Leffler are Herbalife Independent Members based in Melbourne, and ship Herbalife products Australia-wide online, including to Canberra and the Australian Capital Territory (ACT). If you're searching for Herbalife distributors in Canberra, ACT, Jaffa and Dan can be contacted directly online.",
     },
     ...defaultFaqs,
   ],

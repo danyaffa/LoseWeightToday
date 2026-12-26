@@ -8,12 +8,12 @@ const title = "Buy Herbalife in Perth Online";
 export const metadata: Metadata = {
   title: { absolute: title },
   description:
-    "Buy Herbalife in Perth Online from Jaffa and Dan Leffler, Herbalife Independent Members. Order Formula 1 shakes, protein and nutrition products for delivery across Perth and Western Australia.",
+    "Buy Herbalife in Perth Online from Jaffa and Dan Leffler, Herbalife Independent Members. Order Formula 1 shakes, protein and nutrition products for delivery across Perth and Western Australia (WA).",
   alternates: { canonical: pageUrl },
   openGraph: {
     title,
     description:
-      "Buy Herbalife in Perth Online from Jaffa and Dan Leffler, Herbalife Independent Members. Order Formula 1 shakes, protein and nutrition products for delivery across Perth and Western Australia.",
+      "Buy Herbalife in Perth Online from Jaffa and Dan Leffler, Herbalife Independent Members. Order Formula 1 shakes, protein and nutrition products for delivery across Perth and Western Australia (WA).",
     url: pageUrl,
   },
 };
@@ -26,7 +26,7 @@ const structuredData = buildLandingSchema({
     {
       question: "Do you deliver Herbalife products to Perth?",
       answer:
-        "Yes. Jaffa and Dan Leffler are Herbalife Independent Members based in Melbourne, and ship Herbalife products Australia-wide online, including to Perth and the rest of Western Australia.",
+        "Yes. Jaffa and Dan Leffler are Herbalife Independent Members based in Melbourne, and ship Herbalife products Australia-wide online, including to Perth and the rest of Western Australia (WA). If you're searching for Herbalife distributors in Perth, Western Australia, Jaffa and Dan can be contacted directly online.",
     },
     ...defaultFaqs,
   ],
@@ -40,7 +40,7 @@ export default function HerbalifePerthOnlinePage() {
       <ShopLandingPage
         breadcrumbLabel="Perth"
         h1={title}
-        intro="Order Herbalife products online for delivery to Perth and anywhere in Western Australia. Jaffa and Dan Leffler, Herbalife Independent Members based in Melbourne, help customers choose the right products and order through the official GoHerbalife catalogue, with Australia-wide shipping."
+        intro="Order Herbalife products online for delivery to Perth and anywhere in Western Australia (WA). Jaffa and Dan Leffler, Herbalife Independent Members based in Melbourne, help customers choose the right products and order through the official GoHerbalife catalogue, with Australia-wide shipping."
         trackingPrefix="herbalife_perth_online"
         parentLink={{ label: HUB_PARENT.name, href: HUB_PARENT.path }}
         relatedLinks={[

@@ -22,7 +22,7 @@ const cityDeliveryFaqs = [
   {
     question: "Which Australian states and cities do you deliver Herbalife products to?",
     answer:
-      "Jaffa and Dan Leffler ship Herbalife products online to every state and territory in Australia, including Sydney and New South Wales, Melbourne and Victoria, Brisbane and Queensland, Perth and Western Australia, Adelaide and South Australia, Canberra and the Australian Capital Territory, Hobart and Tasmania, and Darwin and the Northern Territory.",
+      "Jaffa and Dan Leffler ship Herbalife products online to every state and territory in Australia, including Sydney and New South Wales (NSW), Melbourne and Victoria (VIC), Brisbane and Queensland (QLD), Perth and Western Australia (WA), Adelaide and South Australia (SA), Canberra and the Australian Capital Territory (ACT), Hobart and Tasmania (TAS), and Darwin and the Northern Territory (NT).",
   },
   ...defaultFaqs,
 ];
@@ -42,7 +42,7 @@ export default function HerbalifeAustraliaOnlinePage() {
       <ShopLandingPage
         breadcrumbLabel="Australia-Wide"
         h1={title}
-        intro="Order Herbalife products online for delivery anywhere in Australia. Jaffa and Dan Leffler, Herbalife Independent Members based in Melbourne, ship Australia-wide — to Sydney and New South Wales, Melbourne and Victoria, Brisbane and Queensland, Perth and Western Australia, Adelaide and South Australia, Canberra and the Australian Capital Territory, Hobart and Tasmania, and Darwin and the Northern Territory."
+        intro="Order Herbalife products online for delivery anywhere in Australia. Jaffa and Dan Leffler, Herbalife Independent Members based in Melbourne, ship Australia-wide — to Sydney and New South Wales (NSW), Melbourne and Victoria (VIC), Brisbane and Queensland (QLD), Perth and Western Australia (WA), Adelaide and South Australia (SA), Canberra and the Australian Capital Territory (ACT), Hobart and Tasmania (TAS), and Darwin and the Northern Territory (NT)."
         trackingPrefix="herbalife_australia_online"
         parentLink={{ label: HUB_PARENT.name, href: HUB_PARENT.path }}
         relatedLinks={[

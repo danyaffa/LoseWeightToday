@@ -17,8 +17,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["Open Sans", "sans-serif"],
-        heading: ["Montserrat", "sans-serif"],
+        sans: ["var(--font-open-sans)", "Open Sans", "sans-serif"],
+        heading: ["var(--font-montserrat)", "Montserrat", "sans-serif"],
       },
     },
   },

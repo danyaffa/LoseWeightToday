@@ -4,11 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { trackProductClick, trackPhoneClick } from "@/lib/gtag";
 
 const productLinks = [
-  { href: "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/699", label: "Programs", external: true },
-  { href: "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/3201", label: "Daily Nutrition", external: true },
-  { href: "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/3223", label: "Weight Management", external: true },
-  { href: "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/3325", label: "Sports Nutrition", external: true },
-  { href: "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/3222", label: "Supplements", external: true },
+  { href: "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/3201", label: "Formula 1 Shakes", external: true },
+  { href: "https://weight-loss-shakes.goherbalife.com/Catalog/Product/Details/en-AU/0194", label: "Protein Powder", external: true },
+  { href: "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/699", label: "Weight Management Programs", external: true },
+  { href: "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/3223", label: "Weight Management Range", external: true },
+  { href: "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/3342", label: "Sports Nutrition", external: true },
+  { href: "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/3325", label: "Herbalife24 Sport", external: true },
+  { href: "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/3222", label: "Vitamins & Supplements", external: true },
+  { href: "/business-opportunity", label: "Business Opportunity", external: false },
 ];
 
 const mainLinks = [
@@ -142,18 +145,29 @@ export default function Navbar() {
             </button>
             {productsOpen && (
               <div className="absolute top-full right-0 bg-white shadow-lg rounded-md py-2 min-w-[200px] border">
-                {productLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-green-50 hover:text-herbalife-green transition-colors"
-                    onClick={() => trackProductClick(link.label)}
-                  >
-                    {link.label}
-                  </a>
-                ))}
+                {productLinks.map((link) =>
+                  link.external ? (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-green-50 hover:text-herbalife-green transition-colors"
+                      onClick={() => trackProductClick(link.label)}
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-green-50 hover:text-herbalife-green transition-colors"
+                      onClick={() => trackProductClick(link.label)}
+                    >
+                      {link.label}
+                    </Link>
+                  )
+                )}
               </div>
             )}
           </div>
@@ -205,19 +219,31 @@ export default function Navbar() {
             </button>
             {mobileProductsOpen && (
               <div className="pl-4 space-y-1">
-                {productLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-product-link=""
-                    className="block px-3 py-2 text-sm text-gray-600 hover:text-herbalife-green hover:bg-green-50 rounded-md"
-                    onClick={() => { trackProductClick(link.label); setMobileOpen(false); }}
-                  >
-                    {link.label}
-                  </a>
-                ))}
+                {productLinks.map((link) =>
+                  link.external ? (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-product-link=""
+                      className="block px-3 py-2 text-sm text-gray-600 hover:text-herbalife-green hover:bg-green-50 rounded-md"
+                      onClick={() => { trackProductClick(link.label); setMobileOpen(false); }}
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      data-product-link=""
+                      className="block px-3 py-2 text-sm text-gray-600 hover:text-herbalife-green hover:bg-green-50 rounded-md"
+                      onClick={() => { trackProductClick(link.label); setMobileOpen(false); }}
+                    >
+                      {link.label}
+                    </Link>
+                  )
+                )}
               </div>
             )}
           </div>

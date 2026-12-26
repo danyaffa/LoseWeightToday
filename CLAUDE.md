@@ -68,7 +68,12 @@ Owner asked to add "Buy Herbalife products in Australia Online", "Buy Herbalife 
   - `/herbalife-brisbane-online` → title/H1 "Buy Herbalife in Brisbane Online"
   - `/herbalife-perth-online` → title/H1 "Buy Herbalife in Perth Online"
   - `/herbalife-canberra-online` → title/H1 "Buy Herbalife in Canberra Online"
-  Each page's copy is honest about being Australia-wide online delivery from the Melbourne base, not a local branch in that city. Not yet linked from nav/footer/`llms.txt` — only cross-linked to each other and to Melbourne/Formula 1 via `relatedLinks`. No remaining states/capitals were built — raise it again if more are wanted.
+  Each page's copy is honest about being Australia-wide online delivery from the Melbourne base, not a local branch in that city. Not yet linked from nav/footer/`llms.txt` — only cross-linked to each other and to Melbourne/Formula 1 via `relatedLinks`.
+
+Owner then asked whether having more of these pages "hurts" and proposed consolidating the remaining markets into one page instead of building more near-duplicate ones. Agreed this is the better approach — many thin, templated city pages risk being treated as low-value/doorway pages by Google (not just "neutral"), which can hurt the whole site's quality signal, not just those pages. Resolution: kept the 4 dedicated city pages above as-is (already live, each targets its own specific search), and built **one** new consolidated page for everything else instead of adding Adelaide/Hobart/Darwin as more dedicated pages:
+- `/herbalife-australia-online` → title/H1 "Buy Herbalife Online Australia-Wide" — names every state/territory and capital (Sydney/NSW, Melbourne/VIC, Brisbane/QLD, Perth/WA, Adelaide/SA, Canberra/ACT, Hobart/TAS, Darwin/NT) in its intro and a dedicated FAQ item, same `ShopLandingPage`/`buildLandingSchema` pattern, no false local-presence claim. Cross-linked from and to the 4 dedicated city pages. In `sitemap.ts`, not in nav/footer.
+
+Don't build separate dedicated pages for Adelaide, Hobart or Darwin without the owner raising it again — the whole point of this page was to cover them without adding more thin duplicates.
 
 ## Retired `/herbalife-products-australia` address
 

@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/herbalife-brisbane-online`, lastModified: "2026-12-26", changeFrequency: "monthly", priority: 0.85 },
     { url: `${baseUrl}/herbalife-perth-online`, lastModified: "2026-12-26", changeFrequency: "monthly", priority: 0.85 },
     { url: `${baseUrl}/herbalife-canberra-online`, lastModified: "2026-12-26", changeFrequency: "monthly", priority: 0.85 },
+    { url: `${baseUrl}/herbalife-australia-online`, lastModified: "2026-12-26", changeFrequency: "monthly", priority: 0.85 },
     { url: `${baseUrl}/before-and-after-results`, lastModified: "2026-12-20", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/business-opportunity`, lastModified: "2026-12-20", changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/reviews`, lastModified: "2026-12-20", changeFrequency: "monthly", priority: 0.7 },

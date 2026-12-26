@@ -48,6 +48,7 @@ export default function HerbalifeBrisbaneOnlinePage() {
           { label: "Buy Herbalife in Sydney Online", description: "Order Herbalife products online for delivery to Sydney and New South Wales.", href: "/herbalife-sydney-online" },
           { label: "Buy Herbalife in Perth Online", description: "Order Herbalife products online for delivery to Perth and Western Australia.", href: "/herbalife-perth-online" },
           { label: "Buy Herbalife in Canberra Online", description: "Order Herbalife products online for delivery to Canberra and the ACT.", href: "/herbalife-canberra-online" },
+          { label: "Buy Herbalife Online Australia-Wide", description: "Herbalife delivery to every Australian state and territory.", href: "/herbalife-australia-online" },
           LANDING_PAGE_LINKS.formula1,
         ]}
       />

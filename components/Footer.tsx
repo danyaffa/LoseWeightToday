@@ -28,6 +28,7 @@ export default function Footer() {
             <li><Link href="/contact" className="text-gray-300 hover:text-herbalife-green transition-colors">Contact Us</Link></li>
             <li><Link href="/privacy-policy" className="text-gray-300 hover:text-herbalife-green transition-colors">Privacy Policy</Link></li>
             <li><Link href="/terms" className="text-gray-300 hover:text-herbalife-green transition-colors">Terms of Use</Link></li>
+            <li><a href="/sitemap.xml" className="text-gray-300 hover:text-herbalife-green transition-colors">Sitemap</a></li>
           </ul>
         </div>
 

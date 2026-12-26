@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { trackProductClick, trackPhoneClick } from "@/lib/gtag";
 
 const productLinks = [
@@ -21,13 +21,77 @@ const mainLinks = [
   { href: "/about", label: "About" },
 ];
 
+const openProducts = "lwt:open-products";
+
+export function ProductCategoriesButton() {
+  return (
+    <button
+      type="button"
+      className="text-herbalife-green font-semibold hover:underline"
+      onClick={(event) => event.currentTarget.dispatchEvent(new Event(openProducts, { bubbles: true }))}
+    >
+      View nutrition product categories →
+    </button>
+  );
+}
+
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
 
+  const header = useRef<HTMLElement>(null);
+  const desktopTrigger = useRef<HTMLButtonElement>(null);
+  const mobilePanel = useRef<HTMLDivElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    function close() {
+      setProductsOpen(false);
+      setMobileProductsOpen(false);
+      setMobileOpen(false);
+      opener.current = null;
+    }
+
+    function show(event: Event) {
+      const desktop = Boolean(desktopTrigger.current?.getClientRects().length);
+      opener.current = event.target instanceof HTMLElement ? event.target : null;
+      setProductsOpen(desktop);
+      setMobileOpen(!desktop);
+      setMobileProductsOpen(!desktop);
+      requestAnimationFrame(() => {
+        if (!opener.current) return;
+        const panel = desktop ? desktopTrigger.current?.nextElementSibling : mobilePanel.current;
+        panel?.querySelector<HTMLAnchorElement>(desktop ? "a" : "[data-product-link]")?.focus({ preventScroll: true });
+        if (!desktop && panel) panel.scrollTop = panel.scrollHeight;
+      });
+    }
+
+    function outside(event: Event) {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) close();
+    }
+
+    function escape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      const target = opener.current;
+      close();
+      target?.focus();
+    }
+
+    document.addEventListener(openProducts, show);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener(openProducts, show);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, []);
+
   return (
-    <header className="bg-white shadow-md sticky top-0 z-50">
+    <header ref={header} className="bg-white shadow-md sticky top-0 z-50">
       {/* Top bar */}
       <div className="bg-herbalife-green text-white text-center text-sm py-2 px-4">
         <p>Jaffa and Dan Leffler, Herbalife Independent Members</p>
@@ -71,14 +135,14 @@ export default function Navbar() {
             onMouseEnter={() => setProductsOpen(true)}
             onMouseLeave={() => setProductsOpen(false)}
           >
-            <button className="px-3 py-2 text-sm font-medium text-gray-700 hover:text-herbalife-green transition-colors rounded-md hover:bg-green-50 flex items-center gap-1">
+            <button ref={desktopTrigger} aria-expanded={productsOpen} onClick={() => setProductsOpen(true)} className="px-3 py-2 text-sm font-medium text-gray-700 hover:text-herbalife-green transition-colors rounded-md hover:bg-green-50 flex items-center gap-1">
               Products
               <svg className={`w-4 h-4 transition-transform ${productsOpen ? "rotate-180" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
             </button>
             {productsOpen && (
-              <div className="absolute top-full left-0 bg-white shadow-lg rounded-md py-2 min-w-[200px] border">
+              <div className="absolute top-full right-0 bg-white shadow-lg rounded-md py-2 min-w-[200px] border">
                 {productLinks.map((link) => (
                   <a
                     key={link.href}
@@ -100,6 +164,7 @@ export default function Navbar() {
         <button
           className="lg:hidden p-2 text-gray-700"
           onClick={() => setMobileOpen(!mobileOpen)}
+          aria-expanded={mobileOpen}
           aria-label="Toggle menu"
         >
           {mobileOpen ? (
@@ -116,7 +181,7 @@ export default function Navbar() {
 
       {/* Mobile Nav */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white border-t">
+        <div ref={mobilePanel} className="lg:hidden bg-white border-t max-h-[55dvh] overflow-y-auto">
           <div className="px-4 py-2 space-y-1">
             {mainLinks.map((link) => (
               <Link
@@ -131,6 +196,7 @@ export default function Navbar() {
 
             <button
               className="w-full text-left px-3 py-2 text-sm font-medium text-gray-700 hover:text-herbalife-green hover:bg-green-50 rounded-md flex items-center justify-between"
+              aria-expanded={mobileProductsOpen}
               onClick={() => setMobileProductsOpen(!mobileProductsOpen)}
             >
               Products
@@ -146,6 +212,7 @@ export default function Navbar() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-product-link=""
                     className="block px-3 py-2 text-sm text-gray-600 hover:text-herbalife-green hover:bg-green-50 rounded-md"
                     onClick={() => { trackProductClick(link.label); setMobileOpen(false); }}
                   >

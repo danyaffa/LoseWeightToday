@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ProductCategoriesButton } from "@/components/Navbar";
 
 const siteUrl = "https://www.loseweighttoday.com.au";
 const pageUrl = `${siteUrl}/herbalife-distributors-melbourne`;
@@ -147,9 +148,7 @@ export default function HerbalifeDistributorsMelbournePage() {
               Local customers can speak with a distributor before ordering, while customers across
               Australia can use the official Herbalife online shop linked from this website.
             </p>
-            <Link href="/" className="text-herbalife-green font-semibold hover:underline">
-              View nutrition product categories →
-            </Link>
+            <ProductCategoriesButton />
           </div>
 
           <aside className="bg-gray-50 rounded-2xl border border-gray-200 p-7">

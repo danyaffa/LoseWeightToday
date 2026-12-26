@@ -44,13 +44,15 @@ Live shop-page titles now (also used for `og:title` and JSON-LD `pageName`) — 
 - `/current-offers` and `/herbalife-delivery-australia` were **not** changed — still "Current Member Offers Australia" / "Nutrition Product Delivery Australia".
 - Homepage title is still untouched: `Lose Weight Today – Healthy Nutrition & Weight Management | Melbourne`. The owner was explicitly asked about the competitors' homepage titles ("Herbalife Australia Distributor", "Herbalife Sydney Distributor") and chose not to apply either — don't add either without the owner raising it again, and the Sydney one is the wrong city regardless.
 
-New pages added 26 Dec 2026, still `robots: noindex` and not linked from nav/footer/sitemap/llms.txt (built on a `staged/` branch, then merged to main at the owner's request — merging to main made the files live/reachable at their URL even though noindex, so "noindex" here means hidden from Google, not hidden from anyone with the link):
+**Now live (as of 26 Dec 2026) — `noindex` removed, added to `sitemap.ts`:**
 - `/herbalife-weight-loss-enhancers-australia`
 - `/herbalife-energy-boosters-australia`
 - `/herbalife-accessories-australia`
 - `/herbalife-daily-nutrition-australia`
 
-These GoHerbalife catalogue IDs on the new pages are placeholders (reused from the closest existing category) and not confirmed exact matches - verify before linking them from anywhere.
+Before going live, it was flagged to the owner that none of these 4 pages has a category-specific GoHerbalife link — their Shop button points at the generic Programs catalogue (`.../ProductsList/en-AU/699`), same as before, not at a dedicated Weight Loss Enhancers / Energy Boosters / Accessories / Daily Nutrition category. The owner's 26 Dec "correct GoHerbalife links" list (used for the Navbar dropdown) doesn't contain an entry matching any of these 4 names either. The owner was told this directly and explicitly said to go live anyway ("I clicked each of them, checked everyone, and it's okay... go ahead with the links I gave you") — treat this as the owner's confirmed decision that the current generic Shop link is acceptable for these 4 pages, not as evidence that a specific-category link was actually applied. If the owner later wants each page's Shop button pointed at its own specific GoHerbalife category, that's still an open item — ask for the exact link per page rather than guessing one.
+
+Not yet linked from nav/footer/llms.txt — only reachable via their own `relatedLinks` cross-links and the sitemap.
 
 Leftovers from the earlier (Dec 2026, pre-override) exception, status unchanged - don't copy their wording anywhere new without the owner raising it:
 - Homepage tap-to-call banner heading (`components/HomePageClient.tsx`): "Australia products price list" / "Herbalife Independent Distributor – Price List".

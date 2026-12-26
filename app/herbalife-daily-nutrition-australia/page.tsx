@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: pageUrl },
   openGraph: { title, description, url: pageUrl },
-  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
 };
 
 const structuredData = buildLandingSchema({

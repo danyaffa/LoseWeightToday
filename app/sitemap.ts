@@ -29,6 +29,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/herbalife-sports-nutrition`, lastModified: landingPagesLastModified, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/current-offers`, lastModified: landingPagesLastModified, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/herbalife-delivery-australia`, lastModified: landingPagesLastModified, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/herbalife-weight-loss-enhancers-australia`, lastModified: landingPagesLastModified, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/herbalife-energy-boosters-australia`, lastModified: landingPagesLastModified, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/herbalife-accessories-australia`, lastModified: landingPagesLastModified, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/herbalife-daily-nutrition-australia`, lastModified: landingPagesLastModified, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/wellness-evaluation`, lastModified: "2026-12-20", changeFrequency: "monthly", priority: 0.85 },
   ];
 }

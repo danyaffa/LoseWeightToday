@@ -76,12 +76,12 @@ const structuredData = {
 export const metadata: Metadata = {
   title: { absolute: "Lose Weight Today – Healthy Nutrition & Weight Management | Melbourne" },
   description:
-    "Jaffa and Dan Leffler, Independent Nutrition Members in Melbourne. Contact them in Caulfield North, browse nutrition products and order online Australia-wide.",
+    "Buy Herbalife Products in Australia Online. Jaffa and Dan Leffler, Herbalife Independent Members based in Caulfield North, Melbourne, delivering Australia-wide to every state and territory — NSW, VIC, QLD, WA, SA, TAS, ACT and NT.",
   alternates: { canonical: "https://www.loseweighttoday.com.au" },
   openGraph: {
     title: "Lose Weight Today – Healthy Nutrition & Weight Management | Melbourne",
     description:
-      "Jaffa and Dan Leffler, Independent Nutrition Members, based in Caulfield North, Melbourne, with local assistance and Australia-wide online ordering.",
+      "Buy Herbalife Products in Australia Online from Jaffa and Dan Leffler, Herbalife Independent Members based in Caulfield North, Melbourne, with local assistance and Australia-wide online ordering to NSW, VIC, QLD, WA, SA, TAS, ACT and NT.",
     url: "https://www.loseweighttoday.com.au",
   },
 };

@@ -6,17 +6,17 @@ const siteUrl = "https://www.loseweighttoday.com.au";
 const pageUrl = `${siteUrl}/herbalife-distributors-melbourne`;
 
 export const metadata: Metadata = {
-  title: "Independent Nutrition Members Melbourne | Jaffa and Dan Leffler",
+  title: "Buy Herbalife in Melbourne Online | Jaffa and Dan Leffler",
   description:
-    "Find Jaffa and Dan Leffler, Independent Nutrition Members, in Melbourne. Based in Caulfield North, providing local assistance plus Australia-wide online ordering.",
+    "Buy Herbalife in Melbourne Online from Jaffa and Dan Leffler, Herbalife Independent Members based in Caulfield North. Local assistance in Melbourne plus Australia-wide online ordering to NSW, VIC, QLD, WA, SA, TAS, ACT and NT.",
   alternates: { canonical: pageUrl },
   openGraph: {
     type: "website",
     locale: "en_AU",
     url: pageUrl,
-    title: "Independent Nutrition Members Melbourne | Jaffa and Dan Leffler",
+    title: "Buy Herbalife in Melbourne Online | Jaffa and Dan Leffler",
     description:
-      "Jaffa and Dan Leffler, Independent Nutrition Members, based in Caulfield North, Melbourne, with local assistance and Australia-wide online ordering.",
+      "Buy Herbalife in Melbourne Online from Jaffa and Dan Leffler, Herbalife Independent Members based in Caulfield North, Melbourne, with local assistance and Australia-wide online ordering.",
   },
 };
 
@@ -71,7 +71,7 @@ const structuredData = {
       "@type": "WebPage",
       "@id": `${pageUrl}/#webpage`,
       url: pageUrl,
-      name: "Independent Nutrition Members Melbourne | Jaffa and Dan Leffler",
+      name: "Buy Herbalife in Melbourne Online | Jaffa and Dan Leffler",
       dateModified: "2026-10-31",
       about: { "@id": `${siteUrl}/#business` },
     },
@@ -147,6 +147,11 @@ export default function HerbalifeDistributorsMelbournePage() {
             <p className="text-gray-700 text-lg mb-4">
               Local customers can speak with a distributor before ordering, while customers across
               Australia can use the official Herbalife online shop linked from this website.
+            </p>
+            <p className="text-gray-700 text-lg mb-4">
+              Online orders are delivered Australia-wide to every state and territory — New South
+              Wales, Victoria, Queensland, Western Australia, South Australia, Tasmania, the
+              Australian Capital Territory and the Northern Territory.
             </p>
             <ProductCategoriesButton />
           </div>

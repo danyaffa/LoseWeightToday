@@ -57,6 +57,14 @@ Leftovers from the earlier (Dec 2026, pre-override) exception, status unchanged 
 - Homepage price link labels (`app/page.tsx` `priceLinks`): "Price List - Herbalife Independent Distributor" and "Herbalife Independent Distributor - Price List".
 - `public/llms.txt` "Key pages" labels still say "Herbalife ... Price List Australia" in the old wording, which may no longer match the current live titles above - check before relying on it.
 
+## "Buy Herbalife ... Online" wording (added 26 Dec 2026)
+
+Owner asked to add "Buy Herbalife products in Australia Online", "Buy Herbalife in Melbourne Online", and a mention of all Australian states/territories, following the same override pattern as the section above (informed acceptance of the Section 7.2.2 risk, not confirmation Herbalife approved it).
+
+- Homepage (`app/page.tsx`) — **title left untouched** (still locked per the section above). Only `description`/`og:description` were changed to start "Buy Herbalife Products in Australia Online..." and list all 8 states/territories (NSW, VIC, QLD, WA, SA, TAS, ACT, NT).
+- `/herbalife-distributors-melbourne` — title, meta description, `og:title`/`og:description`, and the JSON-LD WebPage `name` all changed to "Buy Herbalife in Melbourne Online | Jaffa and Dan Leffler" (title) / matching description. Visible H1 ("Independent Nutrition Members Melbourne") deliberately left unchanged, same title/H1 split pattern as `/products-price-list`. Added one new body paragraph listing all 8 states/territories by full name.
+- No new state-specific pages (e.g. `/herbalife-sydney`, `/herbalife-brisbane`) were built — "add all the states" was read as adding state coverage to existing pages' copy, not as a request for 8 new pages. If the owner wants dedicated per-state pages, that's a separate, larger task — raise it with them before building.
+
 ## Retired `/herbalife-products-australia` address
 
 The page was deleted in commit `f325554`. On 26 Dec 2026 the owner chose to reconnect the address as a redirect, not a page: `next.config.ts` sends it with a temporary (307) redirect to `https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/699`. Don't recreate it as a page, and don't add it to the sitemap. Keep the redirect temporary unless the owner asks for a permanent one.

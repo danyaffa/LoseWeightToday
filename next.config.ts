@@ -23,6 +23,15 @@ const nextConfig: NextConfig = {
         destination: "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/699",
         permanent: false,
       },
+      // Old pre-restructure slugs still crawled by Google (flagged as 404s in
+      // Search Console, 26 Dec 2026) - sent to their modern equivalents so any
+      // remaining links/bookmarks land somewhere real instead of a dead end.
+      { source: "/herbalife-weight-management", destination: "/herbalife-weight-management-programs", permanent: true },
+      { source: "/herbalife-programs", destination: "/herbalife-weight-management-programs", permanent: true },
+      { source: "/herbalife-daily-nutrition", destination: "/herbalife-daily-nutrition-australia", permanent: true },
+      { source: "/hebalife-supplements", destination: "/vitamins-and-supplements-australia", permanent: true },
+      { source: "/shop", destination: "/#products", permanent: true },
+      { source: "/blog", destination: "/recipes", permanent: true },
     ];
   },
 };

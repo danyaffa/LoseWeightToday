@@ -32,6 +32,14 @@ const nextConfig: NextConfig = {
       { source: "/hebalife-supplements", destination: "/vitamins-and-supplements-australia", permanent: true },
       { source: "/shop", destination: "/#products", permanent: true },
       { source: "/blog", destination: "/recipes", permanent: true },
+      // Leftover Squarespace-era URLs (pre-Next.js site), still crawled by
+      // Google as 404s (Search Console, 26 Dec 2026).
+      { source: "/home", destination: "/", permanent: true },
+      {
+        source: "/products/herbalife-formula-1-select-nutritional-shake-mix-natural-vanilla-750g",
+        destination: "/herbalife-formula-1-shakes-australia",
+        permanent: true,
+      },
     ];
   },
 };

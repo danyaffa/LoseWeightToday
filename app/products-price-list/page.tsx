@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { TrackedExternalLink } from "@/components/TrackedLink";
 
-const title = "Nutrition Products Australia – Price List & Catalogue";
+const title = "Herbalife Products & Price List for Australia";
 const description = "Browse nutrition programmes in Jaffa and Dan Leffler’s GoHerbalife shop. Learn how to register or log in for full pricing details.";
 const url = "https://www.loseweighttoday.com.au/products-price-list";
 const catalogue = "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/699";

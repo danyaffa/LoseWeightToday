@@ -5,11 +5,11 @@ import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/l
 const pageUrl = `${siteUrl}/protein-powder-australia`;
 
 export const metadata: Metadata = {
-  title: "Protein Powder & Protein Shakes Australia",
+  title: { absolute: "Herbalife Protein Products & Protein Snacks" },
   description: "Compare protein powders and shakes with help from Jaffa and Dan in Melbourne. Find the Australian catalogue and ordering information.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Protein Powder & Protein Shakes Australia",
+    title: "Herbalife Protein Products & Protein Snacks",
     description: "Compare protein powders and shakes with help from Jaffa and Dan in Melbourne. Find the Australian catalogue and ordering information.",
     url: pageUrl,
   },
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 const structuredData = buildLandingSchema({
   path: "/protein-powder-australia",
-  pageName: "Protein Powder & Protein Shakes Australia",
+  pageName: "Herbalife Protein Products & Protein Snacks",
   breadcrumbLabel: "Protein Powder & Protein Shakes Australia",
   faqs: defaultFaqs,
   parentCrumb: HUB_PARENT,

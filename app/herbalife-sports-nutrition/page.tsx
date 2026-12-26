@@ -5,11 +5,11 @@ import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/l
 const pageUrl = `${siteUrl}/herbalife-sports-nutrition`;
 
 export const metadata: Metadata = {
-  title: "Sports Nutrition Australia",
+  title: { absolute: "Herbalife Sports Nutrition Products" },
   description: "Find sports nutrition options for hydration, energy and recovery. Browse the Australian catalogue and get help with your order.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Sports Nutrition Australia",
+    title: "Herbalife Sports Nutrition Products",
     description: "Find sports nutrition options for hydration, energy and recovery. Browse the Australian catalogue and get help with your order.",
     url: pageUrl,
   },
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 const structuredData = buildLandingSchema({
   path: "/herbalife-sports-nutrition",
-  pageName: "Sports Nutrition Australia",
+  pageName: "Herbalife Sports Nutrition Products",
   breadcrumbLabel: "Sports Nutrition Australia",
   faqs: defaultFaqs,
   parentCrumb: HUB_PARENT,

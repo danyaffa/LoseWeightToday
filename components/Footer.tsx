@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="bg-herbalife-dark text-white">
       {/* Main Footer */}
-      <div className="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
         {/* Column 1: About */}
         <div>
           <h2 className="font-heading font-bold text-lg mb-4">Lose Weight Today</h2>
@@ -32,7 +32,22 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Column 3: Products */}
+        {/* Column 3: Product Guides (internal) */}
+        <div>
+          <h2 className="font-heading font-bold text-lg mb-4">Product Guides</h2>
+          <ul className="space-y-2 text-sm">
+            <li><Link href="/herbalife-formula-1-shakes-australia" className="text-gray-300 hover:text-herbalife-green transition-colors">Meal-Replacement Shakes</Link></li>
+            <li><Link href="/protein-powder-australia" className="text-gray-300 hover:text-herbalife-green transition-colors">Protein Powder &amp; Shakes</Link></li>
+            <li><Link href="/vitamins-and-supplements-australia" className="text-gray-300 hover:text-herbalife-green transition-colors">Vitamins &amp; Supplements</Link></li>
+            <li><Link href="/herbalife-weight-management-programs" className="text-gray-300 hover:text-herbalife-green transition-colors">Weight Management Programs</Link></li>
+            <li><Link href="/herbalife-sports-nutrition" className="text-gray-300 hover:text-herbalife-green transition-colors">Sports Nutrition</Link></li>
+            <li><Link href="/current-offers" className="text-gray-300 hover:text-herbalife-green transition-colors">Current Member Offers</Link></li>
+            <li><Link href="/herbalife-delivery-australia" className="text-gray-300 hover:text-herbalife-green transition-colors">Delivery Across Australia</Link></li>
+            <li><Link href="/herbalife-distributors-melbourne" className="text-gray-300 hover:text-herbalife-green transition-colors">Independent Members Melbourne</Link></li>
+          </ul>
+        </div>
+
+        {/* Column 4: Products */}
         <div>
           <h2 className="font-heading font-bold text-lg mb-4">Products</h2>
           <ul className="space-y-2 text-sm">
@@ -44,7 +59,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Column 4: Contact */}
+        {/* Column 5: Contact */}
         <div>
           <h2 className="font-heading font-bold text-lg mb-4">Contact Us</h2>
           <div className="space-y-3 text-sm text-gray-300">

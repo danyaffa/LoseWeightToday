@@ -3,7 +3,7 @@ import ShopLandingPage, { defaultFaqs } from "@/components/ShopLandingPage";
 import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/lib/landingSchema";
 
 const pageUrl = `${siteUrl}/herbalife-accessories-australia`;
-const title = "Herbalife Accessories Price List Australia";
+const title = "Accessories Price List Australia";
 const description =
   "Herbalife shakers, bottles and membership accessories available through GoHerbalife, with support from Jaffa and Dan Leffler, Herbalife Independent Members in Melbourne.";
 

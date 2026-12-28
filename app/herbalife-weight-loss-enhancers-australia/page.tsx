@@ -3,7 +3,7 @@ import ShopLandingPage, { defaultFaqs } from "@/components/ShopLandingPage";
 import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/lib/landingSchema";
 
 const pageUrl = `${siteUrl}/herbalife-weight-loss-enhancers-australia`;
-const title = "Herbalife Weight Loss Enhancers Price List Australia";
+const title = "Weight Loss Enhancers Price List Australia";
 const description =
   "Herbalife weight loss enhancer products, including Cell-U-Loss, available through GoHerbalife - metabolism support, cravings control and healthier snack alternatives, with support from Jaffa and Dan Leffler, Herbalife Independent Members in Melbourne.";
 

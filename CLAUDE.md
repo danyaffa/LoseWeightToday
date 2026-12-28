@@ -27,6 +27,25 @@ The SEO Scout (`lib/seo-scout/`) has its own safeguard for this: it suppresses "
 
 URL slugs (e.g. `/herbalife-formula-1-shakes-australia`) were deliberately left unchanged — the rule's "domain name (URL)" wording most literally targets the hostname, not the path, and renaming slugs would need redirects and risk existing rankings. Revisit only if the owner asks.
 
+## Herbalife compliance complaint received (28 Dec 2026) — Price List wording reverted
+
+Herbalife's own Member Business Practices and Compliance team (MPC, Australia & New Zealand) emailed the owner directly confirming they received a report of a "potential violation of Herbalife's Rules of the Road" (case ref CRE-TYA, dated 30092022 — Herbalife's own reference, not necessarily this site's report date) and said they would investigate and follow up. This is no longer a hypothetical risk the owner was choosing to accept — Herbalife is actively reviewing this exact "Herbalife ... Price List" title pattern described in the section below.
+
+In response, the owner said to turn off "Herbalife Products Price List" wording and replace it with compliant "Nutrition Products Price List" style wording. Applied to all 4 pages that had "Herbalife" combined with "Price List" in their `<title>`/`og:title`/JSON-LD `pageName` (and visible H1, since those mirror the title on these pages):
+- `/products-price-list` (noindex) → title/H1 now **"Nutrition Products Price List for Australia"** (was "Herbalife Products & Price List for Australia" / "Herbalife Price List for Australia")
+- `/herbalife-weight-loss-enhancers-australia` → **"Weight Loss Enhancers Price List Australia"** (was "Herbalife Weight Loss Enhancers Price List Australia")
+- `/herbalife-energy-boosters-australia` → **"Energy Boosters Price List Australia"** (was "Herbalife Energy Boosters Price List Australia")
+- `/herbalife-accessories-australia` → **"Accessories Price List Australia"** (was "Herbalife Accessories Price List Australia")
+
+**This supersedes the "owner's informed override" reasoning in the section below for these 4 pages specifically** — that override is no longer in effect for "Herbalife + Price List" title combinations anywhere on the site. Don't reintroduce "Herbalife" next to "Price List" in a title, H1, meta description, or JSON-LD name on any page without the owner explicitly clearing it with Herbalife first.
+
+**Still outstanding, flagged to the owner, not yet changed** — these use the same "Herbalife ... Price List" pattern in a visible heading/CTA, which is the same violation category as what triggered the complaint:
+- Homepage tap-to-call banner heading (`components/HomePageClient.tsx`): "Herbalife Independent Distributor – Price List"
+- Homepage price link labels (`app/page.tsx` `priceLinks`): "Price List - Herbalife Independent Distributor" and "Herbalife Independent Distributor - Price List"
+- `public/llms.txt` "Key pages" labels still say "Herbalife ... Price List Australia"
+
+Recommend checking with the owner whether to fix these too before the next session takes it as settled either way.
+
 ## Current state of "Price List" wording (updated 26 Dec 2026, superseded same day)
 
 History: in Dec 2026 the owner, after being shown this rule and its risk twice, chose to put "Herbalife ... Price List Australia" wording in the shop pages' `<title>`, `og:title`, meta descriptions and JSON-LD `pageName`. Commit `99a0c57` later replaced those titles with generic compliant wording, pending the owner getting Herbalife's actual approval for the wording.

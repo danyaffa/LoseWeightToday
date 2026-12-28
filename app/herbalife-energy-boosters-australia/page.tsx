@@ -3,7 +3,7 @@ import ShopLandingPage, { defaultFaqs } from "@/components/ShopLandingPage";
 import { buildLandingSchema, siteUrl, HUB_PARENT, LANDING_PAGE_LINKS } from "@/lib/landingSchema";
 
 const pageUrl = `${siteUrl}/herbalife-energy-boosters-australia`;
-const title = "Herbalife Energy Boosters Price List Australia";
+const title = "Energy Boosters Price List Australia";
 const description =
   "Looking for Afresh? It isn't sold through the Australian Herbalife store, but Jaffa and Dan Leffler can recommend a comparable energy product available through GoHerbalife - natural energy support for busy days.";
 

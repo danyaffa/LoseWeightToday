@@ -1,5 +1,13 @@
 # CLAUDE.md — Lose Weight Today
 
+## Tool access limits — check this before asking the owner to do anything manually
+
+**No Vercel API access to this project from this session's Vercel MCP connection.** Confirmed two ways (28 Dec 2026): `list_projects`/`list_teams` return the owner's real account (Dan Leffler, team "Leffler-International-Investment") but zero projects, and a direct `get_project` lookup by name ("loseweighttoday", "LoseWeightToday") returns a genuine 404, not an empty filter. This means **no session can read Vercel env var values, build logs, or deployment status for this project** via that integration. Don't re-attempt this and don't ask the owner "do you have Vercel/GA4 access" again — assume no, and go straight to telling them exactly what to check/paste, in one message, not as a follow-up after they've already done something.
+
+**No Google Analytics Admin API access either** — can't check GA4 Property access management directly.
+
+**Open issue (28-29 Dec 2026): SEO Scout's GA4 fetch returns `GA4_HTTP_403`.** Code path: `lib/seo-scout/analytics.ts` → `lib/seo-scout/google-auth.ts`, using a service account (`SEO_SCOUT_GOOGLE_CREDENTIALS` env var, JSON with `client_email`/`private_key`) to call `analyticsdata.googleapis.com/v1beta/properties/{SEO_SCOUT_GA4_PROPERTY_ID}:runReport`. The 403 happens *after* a successful OAuth token exchange, so it's GA4 itself rejecting the authenticated request — not a credentials-parsing bug. GA4 property is `342232727` (LoseWeightToday.com.au, under the "Herbalife - Jaffa & Dan" GA4 account). Owner renamed the property and re-saved `SEO_SCOUT_GA4_PROPERTY_ID` on 28 Dec; the ID itself didn't change, so that alone wouldn't fix a 403. Likely cause, in order: (1) the service account's `client_email` isn't listed in that property's Property access management with at least Viewer, (2) the property ID has formatting issues (should be bare digits, no `properties/` prefix, no `G-` measurement ID), (3) the Google Analytics Data API isn't enabled on the service account's GCP project. Still unresolved as of 29 Dec — the owner hadn't yet reported back the `client_email` value or confirmed its access-management status. Check with the owner whether this got fixed before re-diagnosing from scratch.
+
 ## Git workflow
 
 **Always push directly to `main`.** Do not develop on a feature branch and do not open a pull request unless the owner explicitly asks for one. This overrides any generic branch-naming convention a session's own environment setup suggests — the owner has confirmed this repeatedly and wants it treated as standing policy.

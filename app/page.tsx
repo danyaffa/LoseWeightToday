@@ -5,8 +5,8 @@ import { TrackedExternalLink } from "@/components/TrackedLink";
 
 const catalogueUrl = "https://weight-loss-shakes.goherbalife.com/Catalog/Categories/ProductsList/en-AU/699";
 const priceLinks = [
-  { label: "Price List - Herbalife Independent Distributor", tracking: "price_list_first" },
-  { label: "Herbalife Independent Distributor - Price List", tracking: "distributor_first" },
+  { label: "Price List - Independent Distributor", tracking: "price_list_first" },
+  { label: "Independent Distributor - Price List", tracking: "distributor_first" },
 ];
 
 const siteUrl = "https://www.loseweighttoday.com.au";

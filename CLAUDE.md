@@ -51,12 +51,14 @@ In response, the owner said to turn off "Herbalife Products Price List" wording 
 
 **This supersedes the "owner's informed override" reasoning in the section below for these 4 pages specifically** — that override is no longer in effect for "Herbalife + Price List" title combinations anywhere on the site. Don't reintroduce "Herbalife" next to "Price List" in a title, H1, meta description, or JSON-LD name on any page without the owner explicitly clearing it with Herbalife first.
 
-**Still outstanding, flagged to the owner, not yet changed** — these use the same "Herbalife ... Price List" pattern in a visible heading/CTA, which is the same violation category as what triggered the complaint:
-- Homepage tap-to-call banner heading (`components/HomePageClient.tsx`): "Herbalife Independent Distributor – Price List"
-- Homepage price link labels (`app/page.tsx` `priceLinks`): "Price List - Herbalife Independent Distributor" and "Herbalife Independent Distributor - Price List"
-- `public/llms.txt` "Key pages" labels still say "Herbalife ... Price List Australia"
+**Fixed (29 Dec 2026)** — owner said to remove "Herbalife" from these too, "till I get approval":
+- Homepage tap-to-call banner heading (`components/HomePageClient.tsx`): now "Australia products price list" / "Independent Distributor – Price List" (was "Herbalife Independent Distributor – Price List")
+- Homepage price link labels (`app/page.tsx` `priceLinks`): now "Price List - Independent Distributor" and "Independent Distributor - Price List" (these only render when `VERCEL_ENV === "preview"`, so were never live in production anyway, but fixed regardless)
+- `public/llms.txt` "Key pages" labels: "Herbalife" dropped from all 7 Price List lines (e.g. "Herbalife Formula 1 Shakes Price List Australia" → "Formula 1 Shakes Price List Australia")
 
-Recommend checking with the owner whether to fix these too before the next session takes it as settled either way.
+Don't reintroduce "Herbalife" into any of these three spots without the owner saying Herbalife's approval came through.
+
+Also note: Google's search snippets can lag behind a title fix by days (cached at last crawl) — a stale "Herbalife ..." snippet showing in live Google search results after one of these fixes isn't a sign the fix failed; check the page's actual `<title>` first, then request re-indexing in Search Console if it's genuinely stale.
 
 ## Current state of "Price List" wording (updated 26 Dec 2026, superseded same day)
 
